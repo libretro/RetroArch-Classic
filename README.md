@@ -1,13 +1,20 @@
-[![Build Status](https://travis-ci.org/libretro/RetroArch.svg?branch=master)](https://travis-ci.org/libretro/RetroArch)
-[![Coverity Scan Build Status](https://scan.coverity.com/projects/8936/badge.svg)](https://scan.coverity.com/projects/retroarch)
-[![Crowdin](https://badges.crowdin.net/retroarch/localized.svg)](https://crowdin.com/project/retroarch)
+# RetroArch Classic
 
-# RetroArch
+_RetroArch Classic_ is the continuation of the traditional version
+of _RetroArch_, before the major adoption of _AI-Assisted Tooling_, that is
+oriented towards transparency and choice. Going forward
+with _RetroArch Classic_, you will get the same interface you
+have had for years now with bug fixes, stability fixes, and security updates.
 
-RetroArch is the reference frontend for the libretro API.
-Popular examples of implementations for this API includes video game system emulators and game engines as well as
-more generalized 3D programs.
-These programs are instantiated as dynamic libraries. We refer to these as "libretro cores".
+ * Starting from a basis of *v1.22.2* (released _November 19, 2025_), there
+   will be no additional AI-Assisted changes included.
+ * Cores will be tagged according to their use of AI and whether they are
+   upstream, in maintenance mode, or officially supported by _libretro_
+   members. You will be able to hide the cores you are not interested in.
+ * New features will be minimal and non-intrusive, with the first priority
+   being bug fixes, stability fixes, and security updates.
+ * Features that are not reasonable to support, or would require extensive
+   infrastructure to support, will be removed.
 
 ![XMB menu driver](docs/XMB-main-menu.jpg "XMB menu driver")
 
@@ -34,7 +41,9 @@ Latest binaries are currently hosted on the [buildbot](http://buildbot.libretro.
 
 ## Support
 
-To reach developers, either make an issue here on GitHub, make a thread on the [forum](https://www.libretro.com/forums/), chat on [discord](https://discord.gg/C4amCeV), or visit our IRC channel: #retroarch @ irc.freenode.org. You could create a post in [Reddit](https://www.reddit.com/r/RetroArch/) with *Technical Support* flair.
+The best place to post issues for RetroArch Classic is at:
+
+ * <https://github.com/libretro/RetroArch-Classic/issues>
 
 ## Documentation
 
@@ -47,7 +56,6 @@ More developer-centric stuff is found [here](https://docs.libretro.com/developme
    - slang shaders: [slang-shaders](https://github.com/libretro/slang-shaders)
    - GLSL shaders: [glsl-shaders](https://github.com/libretro/glsl-shaders)
    - Helper scripts to build libretro implementations: [libretro-super](https://github.com/libretro/libretro-super)
-   - GitHub mirrors of projects, useful for generating diff files: [libretro-mirrors](https://github.com/libretro-mirrors/)
 
 ## Philosophy
 
@@ -330,11 +338,8 @@ The links below belong to our official channels. Links other than this may have 
 
 - [Website](https://www.retroarch.com/)
 - [Blog](https://libretro.com/)
-- [Facebook](https://www.facebook.com/libretro)
-- [Twitter](https://twitter.com/libretro)
 - [Reddit](https://www.reddit.com/r/RetroArch/)
 - [YouTube](https://www.youtube.com/Libretro)
-- [Google Post](https://posts.google.com/share/55Nhs2jG)
 - [Steam](https://store.steampowered.com/app/1118310/RetroArch/)
 - [YouTube Topic](https://www.youtube.com/channel/UC5q007PYyQPgin0HHbzF0zQ)
 - [Patreon](https://www.patreon.com/libretro)
