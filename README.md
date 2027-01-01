@@ -8,9 +8,6 @@ have had for years now with bug fixes, stability fixes, and security updates.
 
  * Starting from a basis of *v1.22.2* (released _November 19, 2025_), there
    will be no additional AI-Assisted changes included.
- * Cores will be tagged according to their use of AI and whether they are
-   upstream, in maintenance mode, or officially supported by _libretro_
-   members. You will be able to hide the cores you are not interested in.
  * New features will be minimal and non-intrusive, with the first priority
    being bug fixes, stability fixes, and security updates.
  * Features that are not reasonable to support, or would require extensive
