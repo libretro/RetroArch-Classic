@@ -78,7 +78,7 @@ build-retroarch-classic-windows-i686:
     - "cd gfx/video_filters && make -j$NUMPROC platform=win compiler=i686-w64-mingw32.static-gcc build=release && make -j$NUMPROC platform=win compiler=i686-w64-mingw32.static-gcc build=release strip && cd -"
     - "cp -f gfx/video_filters/*.dll ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
-    - "cp -f retroarch-classic.cfg ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/retroarch.default.cfg"
+    - "cp -f retroarch-classic.cfg ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/retroarch-classic.default.cfg"
     - "echo -e '[Paths]\nPlugins = ./' > ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/qt.conf"
     - "/bin/bash /usr/lib/mxe/tools/copydlldeps.sh
         --infile retroarch-classic.exe
@@ -123,7 +123,7 @@ build-retroarch-classic-windows-msvc10-x64:
       if ($LastExitCode -ne 0){throw "Failed to build RetroArch"}
       mt.exe -nologo -manifest "retroarch-classic.exe.manifest" -outputresource:"retroarch-classic.exe;#1"
       if ($LastExitCode -ne 0){throw "Failed to add manifest to RetroArch binary"}
-      rcedit-x64.exe "retroarch-classic.exe" --set-icon "media\retroarch.ico"
+      rcedit-x64.exe "retroarch-classic.exe" --set-icon "media\retroarch-classic.ico"
       if ($LastExitCode -ne 0){throw "Failed to set icon of RetroArch binary"}
       # Create .media subdirectories
       New-Item -Path "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/filters/audio" -ItemType Directory
@@ -134,7 +134,7 @@ build-retroarch-classic-windows-msvc10-x64:
       Get-ChildItem -Path "libretro-common/audio/dsp_filters/*" -Include *.dsp | Copy-Item -Destination "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/filters/audio"
       Get-ChildItem -Path "gfx/video_filters/*" -Include *.filt | Copy-Item -Destination "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/filters/video"
       # Copy default config file
-      Copy-Item -Path "retroarch.cfg" -Destination "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/pkg/retroarch.default.cfg"
+      Copy-Item -Path "retroarch-classic.cfg" -Destination "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/pkg/retroarch-classic.default.cfg"
       # Copy dll dependencies
       # (note that msvc builds should not have any, but this
       # may change in the future)
@@ -172,7 +172,7 @@ build-retroarch-classic-windows-msvc10-i686:
       if ($LastExitCode -ne 0){throw "Failed to build RetroArch"}
       mt.exe -nologo -manifest "retroarch-classic.exe.manifest" -outputresource:"retroarch-classic.exe;#1"
       if ($LastExitCode -ne 0){throw "Failed to add manifest to RetroArch binary"}
-      rcedit-x64.exe "retroarch-classic.exe" --set-icon "media\retroarch.ico"
+      rcedit-x64.exe "retroarch-classic.exe" --set-icon "media\retroarch-classic.ico"
       if ($LastExitCode -ne 0){throw "Failed to set icon of RetroArch binary"}
       # Create .media subdirectories
       New-Item -Path "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/filters/audio" -ItemType Directory
@@ -183,7 +183,7 @@ build-retroarch-classic-windows-msvc10-i686:
       Get-ChildItem -Path "libretro-common/audio/dsp_filters/*" -Include *.dsp | Copy-Item -Destination "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/filters/audio"
       Get-ChildItem -Path "gfx/video_filters/*" -Include *.filt | Copy-Item -Destination "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/filters/video"
       # Copy default config file
-      Copy-Item -Path "retroarch.cfg" -Destination "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/pkg/retroarch.default.cfg"
+      Copy-Item -Path "retroarch-classic.cfg" -Destination "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/pkg/retroarch-classic.default.cfg"
       # Copy dll dependencies
       # (note that msvc builds should not have any, but this
       # may change in the future)
@@ -222,7 +222,7 @@ build-retroarch-classic-windows-msvc05-i686:
       if ($LastExitCode -ne 0){throw "Failed to build RetroArch"}
       mt.exe -nologo -manifest "retroarch-classic.exe.manifest" -outputresource:"retroarch-classic.exe;#1"
       if ($LastExitCode -ne 0){throw "Failed to add manifest to RetroArch binary"}
-      rcedit-x64.exe "retroarch-classic.exe" --set-icon "media\retroarch.ico"
+      rcedit-x64.exe "retroarch-classic.exe" --set-icon "media\retroarch-classic.ico"
       if ($LastExitCode -ne 0){throw "Failed to set icon of RetroArch binary"}
       # Create .media subdirectories
       New-Item -Path "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/filters/audio" -ItemType Directory
@@ -233,7 +233,7 @@ build-retroarch-classic-windows-msvc05-i686:
       Get-ChildItem -Path "libretro-common/audio/dsp_filters/*" -Include *.dsp | Copy-Item -Destination "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/filters/audio"
       Get-ChildItem -Path "gfx/video_filters/*" -Include *.filt | Copy-Item -Destination "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/filters/video"
       # Copy default config file
-      Copy-Item -Path "retroarch.cfg" -Destination "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/pkg/retroarch.default.cfg"
+      Copy-Item -Path "retroarch-classic.cfg" -Destination "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/pkg/retroarch-classic.default.cfg"
       # Copy dll dependencies
       # (note that msvc builds should not have any, but this
       # may change in the future)
@@ -251,7 +251,7 @@ build-retroarch-classic-linux-x64:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    - retroarch
+    - retroarch-classic
     - retroarch-classic_qt
     - ${MEDIA_PATH}
     expire_in: 10 min
@@ -261,17 +261,17 @@ build-retroarch-classic-linux-x64:
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDirQt"
     - "./configure --prefix=/usr"
     - "make -j$NUMPROC"
-    - if [ $STRIP_BIN -eq 1 ]; then strip --strip-unneeded retroarch; fi
+    - if [ $STRIP_BIN -eq 1 ]; then strip --strip-unneeded retroarch-classic; fi
     - "make install DESTDIR=${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDirQt prefix=/usr"
     - "rm -rf ${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDirQt/etc"
     - "cd ${MEDIA_PATH}/${CI_PROJECT_NAME}/ && tar -czf AppDirQt.tar.gz AppDirQt && rm -rf AppDirQt && cd -"
-    - "mv -f retroarch retroarch-classic_qt"
+    - "mv -f retroarch-classic retroarch-classic_qt"
     # Non-Qt build
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDir"
     - "make clean"
     - "./configure --disable-qt --prefix=/usr"
     - "make -j$NUMPROC"
-    - if [ $STRIP_BIN -eq 1 ]; then strip --strip-unneeded retroarch; fi
+    - if [ $STRIP_BIN -eq 1 ]; then strip --strip-unneeded retroarch-classic; fi
     - "make install DESTDIR=${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDir prefix=/usr"
     - "rm -rf ${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDir/etc"
     - "cd ${MEDIA_PATH}/${CI_PROJECT_NAME}/ && tar -czf AppDir.tar.gz AppDir && rm -rf AppDir && cd -"
@@ -295,7 +295,7 @@ build-retroarch-classic-linux-i686:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    - retroarch
+    - retroarch-classic
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
@@ -304,17 +304,17 @@ build-retroarch-classic-linux-i686:
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDirQt"
     - "./configure --prefix=/usr"
     - "make -j$NUMPROC"
-    - if [ $STRIP_BIN -eq 1 ]; then strip --strip-unneeded retroarch; fi
+    - if [ $STRIP_BIN -eq 1 ]; then strip --strip-unneeded retroarch-classic; fi
     - "make install DESTDIR=${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDirQt prefix=/usr"
     - "rm -rf ${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDirQt/etc"
     - "cd ${MEDIA_PATH}/${CI_PROJECT_NAME}/ && tar -czf AppDirQt.tar.gz AppDirQt && rm -rf AppDirQt && cd -"
-    - "mv -f retroarch retroarch-classic_qt"
+    - "mv -f retroarch-classic retroarch-classic_qt"
     # Non-Qt build
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDir"
     - "make clean"
     - "./configure --disable-qt --prefix=/usr"
     - "make -j$NUMPROC"
-    - if [ $STRIP_BIN -eq 1 ]; then strip --strip-unneeded retroarch; fi
+    - if [ $STRIP_BIN -eq 1 ]; then strip --strip-unneeded retroarch-classic; fi
     - "make install DESTDIR=${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDir prefix=/usr"
     - "rm -rf ${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDir/etc"
     - "cd ${MEDIA_PATH}/${CI_PROJECT_NAME}/ && tar -czf AppDir.tar.gz AppDir && rm -rf AppDir && cd -"
@@ -334,8 +334,8 @@ build-retroarch-classic-linux-i686:
     - mac-apple-silicon
   stage: build
   variables:
-    XCARCHIVE_PATH: pkg/apple/build/RetroArchUniversal
-    XCPROJECT_NAME: RetroArch_Metal
+    XCARCHIVE_PATH: pkg/apple/build/RetroArchClassicUniversal
+    XCPROJECT_NAME: RetroArchClassic_Metal
     XCCONFIG: GitLabCI.xcconfig
   artifacts:
     paths:
@@ -344,7 +344,7 @@ build-retroarch-classic-linux-i686:
     expire_in: 10 min
   dependencies: []
   script:
-    - xcodebuild -project pkg/apple/${XCPROJECT_NAME}.xcodeproj -config Release -scheme RetroArch -archivePath ${XCARCHIVE_PATH} -xcconfig pkg/apple/${XCCONFIG} archive
+    - xcodebuild -project pkg/apple/${XCPROJECT_NAME}.xcodeproj -config Release -scheme RetroArchClassic -archivePath ${XCARCHIVE_PATH} -xcconfig pkg/apple/${XCCONFIG} archive
     - xcodebuild -exportArchive -archivePath ${XCARCHIVE_PATH}.xcarchive -exportPath . -exportOptionsPlist pkg/apple/OSX/ExportOptions.plist
     - ditto -c -k --sequesterRsrc --keepParent RetroArch-Classic.app ${XCPROJECT_NAME}.zip
     - mkdir .retroarch-classic-repo
@@ -361,8 +361,8 @@ build-retroarch-classic-osx-opengl-x64:
   tags:
     - macosx-packaging
   variables:
-    XCARCHIVE_PATH: pkg/apple/build/RetroArchOpenGL
-    XCPROJECT_NAME: RetroArch
+    XCARCHIVE_PATH: pkg/apple/build/RetroArchClassicOpenGL
+    XCPROJECT_NAME: RetroArchClassic
     XCCONFIG: OpenGL_GitLabCI.xcconfig
 
 #build-retroarch-classic-osx-ppc:
@@ -370,30 +370,30 @@ build-retroarch-classic-osx-opengl-x64:
 #  artifacts:
 #    paths:
 #    - ${XCPROJECT_NAME}.zip
-#    - retroarch-repo/
+#    - retroarch-classic-repo/
 #    expire_in: 10 min
 #  dependencies: []
 #  variables:
-#    XCPROJECT_NAME: RetroArch
+#    XCPROJECT_NAME: RetroArchClassic
 #    XCCONFIG: OpenGL_GitLabCI.xcconfig
 #  tags:
 #   - macosx-legacy
 #  script:
-#    - xcodebuild -target RetroArch -configuration Release -project pkg/apple/RetroArch_PPC.xcodeproj ONLY_ACTIVE_ARCH=NO
+#    - xcodebuild -target RetroArchClassic -configuration Release -project pkg/apple/RetroArchClassic_PPC.xcodeproj ONLY_ACTIVE_ARCH=NO
 #    - pushd pkg/apple/build/Release/
-#    - ditto -c -k --sequesterRsrc --keepParent RetroArch.app ${XCPROJECT_NAME}.zip
+#    - ditto -c -k --sequesterRsrc --keepParent RetroArchClassic.app ${XCPROJECT_NAME}.zip
 #    - popd
-#    - mv pkg/apple/build/Release/RetroArch.zip ${XCPROJECT_NAME}.zip
-#    - mkdir .retroarch-repo
-#    - "cp -r ./* .retroarch-repo"
-#    - "mv .retroarch-repo/ retroarch-repo/"
+#    - mv pkg/apple/build/Release/RetroArchClassic.zip ${XCPROJECT_NAME}.zip
+#    - mkdir .retroarch-classic-repo
+#    - "cp -r ./* .retroarch-classic-repo"
+#    - "mv .retroarch-classic-repo/ retroarch-classic-repo/"
 
 #build-retroarch-classic-ios-arm64:
 #  extends: .build-retroarch-classic-macos-xcode
 #  variables:
-#    XCPROJECT_NAME: RetroArch_iOS13
+#    XCPROJECT_NAME: RetroArchClassic_iOS13
 #    XCCONFIG: GitLabCI.xcconfig
-#    XCSCHEME: "RetroArch iOS Release"
+#    XCSCHEME: "RetroArch Classic iOS Release"
 #    XCDESTINATION: "generic/platform=iOS"
 #  artifacts:
 #    paths:
@@ -411,9 +411,9 @@ build-retroarch-classic-osx-opengl-x64:
 #  tags:
 #    - macosx-packaging
 #  variables:
-#    XCPROJECT_NAME: RetroArch_iOS9
+#    XCPROJECT_NAME: RetroArchClassic_iOS9
 #    XCCONFIG: GitLabCI.xcconfig
-#    XCSCHEME: "RetroArchiOS9"
+#    XCSCHEME: "RetroArchClassiciOS9"
 #  artifacts:
 #    paths:
 #    - retroarch-classic-repo/
@@ -428,7 +428,7 @@ build-retroarch-classic-osx-opengl-x64:
 #build-retroarch-classic-tvos-arm64:
 #  extends: build-retroarch-classic-ios-arm64
 #  variables:
-#    XCSCHEME: "RetroArch tvOS Release"
+#    XCSCHEME: "RetroArch Classic tvOS Release"
 #    XCDESTINATION: "generic/platform=tvOS"
 
 build-retroarch-classic-dingux-mips32:
@@ -441,8 +441,8 @@ build-retroarch-classic-dingux-mips32:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    - retroarch
-    - retroarch_rg350.opk
+    - retroarch-classic
+    - retroarch-classic_rg350.opk
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
@@ -463,8 +463,8 @@ build-retroarch-classic-dingux-odbeta-mips32:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    - retroarch
-    - retroarch_rg350_odbeta.opk
+    - retroarch-classic
+    - retroarch-classic_rg350_odbeta.opk
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
@@ -485,8 +485,8 @@ build-retroarch-classic-rs90-odbeta-mips32:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    - retroarch
-    - retroarch_rs90_odbeta.opk
+    - retroarch-classic
+    - retroarch-classic_rs90_odbeta.opk
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
@@ -507,8 +507,8 @@ build-retroarch-classic-retrofw-mips32:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    - retroarch
-    - retroarch_retrofw.opk
+    - retroarch-classic
+    - retroarch-classic_retrofw.opk
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
@@ -529,7 +529,7 @@ build-retroarch-classic-miyoo-arm32:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    - retroarch
+    - retroarch-classic
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
@@ -657,8 +657,8 @@ build-static-retroarch-classic-dummy-libnx-aarch64:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    - retroarch_switch.nro
-    - retroarch_switch.elf
+    - retroarch-classic_switch.nro
+    - retroarch-classic_switch.elf
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
@@ -820,7 +820,7 @@ build-static-retroarch-classic-dummy-psl1ght:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch_psl1ght_salamander.elf
+    -  retroarch-classic_psl1ght_salamander.elf
     expire_in: 10 min
   dependencies: []
   script:
@@ -853,7 +853,7 @@ build-static-retroarch-classic-dummy-orbis:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch_orbis.self
+    -  retroarch-classic_orbis.self
     expire_in: 10 min
   dependencies: []
   script:
@@ -924,17 +924,17 @@ build-static-retroarch-classic-dummy-ctr:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    - retroarch_3ds.cia
-    - RetroArch.3dsx
-    - RetroArch.smdh
+    - retroarch-classic_3ds.cia
+    - RetroArch-classic.3dsx
+    - RetroArch-classic.smdh
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
   script:
     - "make -f Makefile.ctr.salamander -j$NUMPROC USE_CTRULIB_2=1"
-    - "mv -f retroarch_3ds_salamander.cia retroarch_3ds.cia"
-    - "mv -f retroarch_3ds_salamander.3dsx RetroArch.3dsx"
-    - "mv -f retroarch_3ds_salamander.smdh RetroArch.smdh"
+    - "mv -f retroarch-classic_3ds_salamander.cia retroarch-classic_3ds.cia"
+    - "mv -f retroarch-classic_3ds_salamander.3dsx RetroArch-classic.3dsx"
+    - "mv -f retroarch-classic_3ds_salamander.smdh RetroArch-classic.smdh"
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/audio"
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "cp -f libretro-common/audio/dsp_filters/*.dsp ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/audio"
@@ -969,13 +969,13 @@ build-static-retroarch-classic-dummy-wiiu:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    - retroarch.rpx
+    - retroarch-classic.rpx
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
   script:
     - "make -f Makefile.wiiu -j$NUMPROC SALAMANDER_BUILD=1"
-    - "mv -f retroarch_wiiu_salamander.rpx retroarch.rpx"
+    - "mv -f retroarch-classic_wiiu_salamander.rpx retroarch-classic.rpx"
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
@@ -1017,7 +1017,7 @@ build-static-retroarch-classic-dummy-wii:
   dependencies: []
   script:
     - "make -f Makefile.wii.salamander -j$NUMPROC EXTERNAL_LIBOGC=1 GX_PTHREAD_LEGACY=0"
-    - "mv -f retroarch-salamander_wii.dol boot.dol"
+    - "mv -f retroarch-classic-salamander_wii.dol boot.dol"
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/audio"
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
