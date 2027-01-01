@@ -1193,7 +1193,7 @@ GIT
 /*============================================================
 RETROARCH
 ============================================================ */
-#include "../retroarch.c"
+#include "../retroarch-classic.c"
 #include "../runloop.c"
 #ifdef HAVE_RUNAHEAD
 #include "../runahead.c"
