@@ -271,7 +271,7 @@ async function indexMigrateTree(dir, maxDepth) {
 
 // look for and migrate any data to the OPFS from the old BrowserFS in IndexedDB
 async function tryMigrateFromIdbfs() {
-	if (await FS.stat("/retroarch-classic/.migration-finished") == "file" || !(await idbExists("RetroArch", "RetroArch"))) return;
+	if (await FS.stat("/retroarch-classic/.migration-finished") == "file" || !(await idbExists("RetroArchClassic", "RetroArchClassic"))) return;
 	debugLog("Migrating data from BrowserFS IndexedDB");
 	await initBfsIdbfs("RetroArchClassic");
 	const files = await indexMigrateTree("/", 5);

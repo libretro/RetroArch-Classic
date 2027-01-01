@@ -1681,7 +1681,7 @@ static void frontend_unix_get_env(int *argc,
                /* sdcard is writable, this should be the case most of the time*/
                case INTERNAL_STORAGE_WRITABLE:
                   fill_pathname_join(parent_path,
-                        internal_storage_path, "RetroArch",
+                        internal_storage_path, "RetroArch Classic",
                         sizeof(parent_path));
                   break;
             }
@@ -1791,15 +1791,15 @@ static void frontend_unix_get_env(int *argc,
    if (xdg)
    {
       size_t _len = strlcpy(base_path, xdg, sizeof(base_path));
-      strlcpy(base_path + _len, "/retroarch", sizeof(base_path) - _len);
+      strlcpy(base_path + _len, "/retroarch-classic", sizeof(base_path) - _len);
    }
    else if (home)
    {
       size_t _len = strlcpy(base_path, home, sizeof(base_path));
-      strlcpy(base_path + _len, "/.config/retroarch", sizeof(base_path) - _len);
+      strlcpy(base_path + _len, "/.config/retroarch-classic", sizeof(base_path) - _len);
    }
    else
-      strlcpy(base_path, "retroarch", sizeof(base_path));
+      strlcpy(base_path, "retroarch-classic", sizeof(base_path));
 #endif
 
    if (!string_is_empty(libretro_directory))
@@ -1846,21 +1846,21 @@ static void frontend_unix_get_env(int *argc,
    if (!string_is_empty(libretro_assets_directory))
       strlcpy(g_defaults.dirs[DEFAULT_DIR_ASSETS], libretro_assets_directory,
 	      sizeof(g_defaults.dirs[DEFAULT_DIR_ASSETS]));
-   else if (path_is_directory("/usr/local/share/retroarch/assets"))
+   else if (path_is_directory("/usr/local/share/retroarch-classic/assets"))
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_ASSETS],
-            "/usr/local/share/retroarch",
+            "/usr/local/share/retroarch-classic",
             "assets", sizeof(g_defaults.dirs[DEFAULT_DIR_ASSETS]));
-   else if (path_is_directory("/usr/share/retroarch/assets"))
+   else if (path_is_directory("/usr/share/retroarch-classic/assets"))
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_ASSETS],
-            "/usr/share/retroarch",
+            "/usr/share/retroarch-classic",
             "assets", sizeof(g_defaults.dirs[DEFAULT_DIR_ASSETS]));
-   else if (path_is_directory("/usr/local/share/games/retroarch/assets"))
+   else if (path_is_directory("/usr/local/share/games/retroarch-classic/assets"))
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_ASSETS],
-            "/usr/local/share/games/retroarch",
+            "/usr/local/share/games/retroarch-classic",
             "assets", sizeof(g_defaults.dirs[DEFAULT_DIR_ASSETS]));
-   else if (path_is_directory("/usr/share/games/retroarch/assets"))
+   else if (path_is_directory("/usr/share/games/retroarch-classic/assets"))
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_ASSETS],
-            "/usr/share/games/retroarch",
+            "/usr/share/games/retroarch-classic",
             "assets", sizeof(g_defaults.dirs[DEFAULT_DIR_ASSETS]));
    else
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_ASSETS], base_path,
@@ -1879,21 +1879,21 @@ static void frontend_unix_get_env(int *argc,
             "filters/audio", sizeof(g_defaults.dirs[DEFAULT_DIR_AUDIO_FILTER]));
    else
 #endif
-   if (path_is_directory("/usr/local/share/retroarch/filters/audio"))
+   if (path_is_directory("/usr/local/share/retroarch-classic/filters/audio"))
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_AUDIO_FILTER],
-            "/usr/local/share/retroarch",
+            "/usr/local/share/retroarch-classic",
             "filters/audio", sizeof(g_defaults.dirs[DEFAULT_DIR_AUDIO_FILTER]));
-   else if (path_is_directory("/usr/share/retroarch/filters/audio"))
+   else if (path_is_directory("/usr/share/retroarch-classic/filters/audio"))
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_AUDIO_FILTER],
-            "/usr/share/retroarch",
+            "/usr/share/retroarch-classic",
             "filters/audio", sizeof(g_defaults.dirs[DEFAULT_DIR_AUDIO_FILTER]));
-   else if (path_is_directory("/usr/local/share/games/retroarch/filters/audio"))
+   else if (path_is_directory("/usr/local/share/games/retroarch-classic/filters/audio"))
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_AUDIO_FILTER],
-            "/usr/local/share/games/retroarch",
+            "/usr/local/share/games/retroarch-classic",
             "filters/audio", sizeof(g_defaults.dirs[DEFAULT_DIR_AUDIO_FILTER]));
-   else if (path_is_directory("/usr/share/games/retroarch/filters/audio"))
+   else if (path_is_directory("/usr/share/games/retroarch-classic/filters/audio"))
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_AUDIO_FILTER],
-            "/usr/share/games/retroarch",
+            "/usr/share/games/retroarch-classic",
             "filters/audio", sizeof(g_defaults.dirs[DEFAULT_DIR_AUDIO_FILTER]));
    else
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_AUDIO_FILTER], base_path,
@@ -1910,21 +1910,21 @@ static void frontend_unix_get_env(int *argc,
       strlcpy(g_defaults.dirs[DEFAULT_DIR_VIDEO_FILTER],
 	      libretro_video_filter_directory,
 	      sizeof(g_defaults.dirs[DEFAULT_DIR_VIDEO_FILTER]));
-   else if (path_is_directory("/usr/local/share/retroarch/filters/video"))
+   else if (path_is_directory("/usr/local/share/retroarch-classic/filters/video"))
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_VIDEO_FILTER],
-            "/usr/local/share/retroarch",
+            "/usr/local/share/retroarch-classic",
             "filters/video", sizeof(g_defaults.dirs[DEFAULT_DIR_VIDEO_FILTER]));
-   else if (path_is_directory("/usr/share/retroarch/filters/video"))
+   else if (path_is_directory("/usr/share/retroarch-classic/filters/video"))
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_VIDEO_FILTER],
-            "/usr/share/retroarch",
+            "/usr/share/retroarch-classic",
             "filters/video", sizeof(g_defaults.dirs[DEFAULT_DIR_VIDEO_FILTER]));
-   else if (path_is_directory("/usr/local/share/games/retroarch/filters/video"))
+   else if (path_is_directory("/usr/local/share/games/retroarch-classic/filters/video"))
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_VIDEO_FILTER],
-            "/usr/local/share/games/retroarch",
+            "/usr/local/share/games/retroarch-classic",
             "filters/video", sizeof(g_defaults.dirs[DEFAULT_DIR_VIDEO_FILTER]));
-   else if (path_is_directory("/usr/share/games/retroarch/filters/video"))
+   else if (path_is_directory("/usr/share/games/retroarch-classic/filters/video"))
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_VIDEO_FILTER],
-            "/usr/share/games/retroarch",
+            "/usr/share/games/retroarch-classic",
             "filters/video", sizeof(g_defaults.dirs[DEFAULT_DIR_VIDEO_FILTER]));
    else
       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_VIDEO_FILTER], base_path,
@@ -2270,7 +2270,7 @@ static int frontend_unix_parse_drive_list(void *data, bool load_content)
          {
             char user_data_path[PATH_MAX_LENGTH];
             fill_pathname_join_special(user_data_path,
-                  internal_storage_path, "RetroArch",
+                  internal_storage_path, "RetroArch Classic",
                   sizeof(user_data_path));
 
             menu_entries_append(list,
@@ -2306,7 +2306,7 @@ static int frontend_unix_parse_drive_list(void *data, bool load_content)
       {
          char user_data_app_path[PATH_MAX_LENGTH];
          fill_pathname_join_special(user_data_app_path,
-               internal_storage_app_path, "RetroArch",
+               internal_storage_app_path, "RetroArch Classic",
                sizeof(user_data_app_path));
 
          menu_entries_append(list,
@@ -2385,12 +2385,12 @@ static int frontend_unix_parse_drive_list(void *data, bool load_content)
    if (xdg)
    {
       size_t _len = strlcpy(base_path, xdg, sizeof(base_path));
-      strlcpy(base_path + _len, "/retroarch", sizeof(base_path) - _len);
+      strlcpy(base_path + _len, "/retroarch-classic", sizeof(base_path) - _len);
    }
    else if (home)
    {
       size_t _len = strlcpy(base_path, home, sizeof(base_path));
-      strlcpy(base_path + _len, "/.config/retroarch", sizeof(base_path) - _len);
+      strlcpy(base_path + _len, "/.config/retroarch-classic", sizeof(base_path) - _len);
    }
 #endif
 

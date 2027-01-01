@@ -7,8 +7,8 @@ import android.util.Log;
 
 public class RetroActivityIntent extends RetroActivityCommon {
 	private Intent pendingIntent = null;
-	private static final String TAG = "RetroArch";
-	
+	private static final String TAG = "RetroArch Classic";
+
 	@Override
 	public void onBackPressed()
 	{
@@ -17,7 +17,7 @@ public class RetroActivityIntent extends RetroActivityCommon {
 		retro.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
 		startActivity(retro);
 	}
-	
+
 	@Override
 	public void onNewIntent(Intent intent)
 	{
@@ -29,7 +29,7 @@ public class RetroActivityIntent extends RetroActivityCommon {
 
 	/**
 	 * Gets the ROM file specified in the pending intent.
-	 * 
+	 *
 	 * @return the ROM file specified in the pending intent.
 	 */
 	public String getPendingIntentFullPath()
@@ -39,7 +39,7 @@ public class RetroActivityIntent extends RetroActivityCommon {
 
 	/**
 	 * Gets the specified path to the libretro core in the pending intent.
-	 * 
+	 *
 	 * @return the specified path to the libretro core in the pending intent.
 	 */
 	public String getPendingIntentLibretroPath()
@@ -49,7 +49,7 @@ public class RetroActivityIntent extends RetroActivityCommon {
 
 	/**
 	 * Gets the path specified in the pending intent to the retroarch cfg file.
-	 * 
+	 *
 	 * @return the path specified in the pending intent to the retroarch cfg file.
 	 */
 	public String getPendingIntentConfigPath()
@@ -61,7 +61,7 @@ public class RetroActivityIntent extends RetroActivityCommon {
 	{
 		return pendingIntent.getStringExtra("SDCARD");
 	}
-	
+
 	public String getPendingIntentDownloadLocation()
 	{
 		return pendingIntent.getStringExtra("DOWNLOADS");
@@ -71,10 +71,10 @@ public class RetroActivityIntent extends RetroActivityCommon {
 	{
 		return pendingIntent.getStringExtra("SCREENSHOTS");
 	}
-	
+
 	/**
 	 * Gets the specified IME in the pending intent.
-	 * 
+	 *
 	 * @return the specified IME in the pending intent.
 	 */
 	public String getPendingIntentIME()
@@ -84,7 +84,7 @@ public class RetroActivityIntent extends RetroActivityCommon {
 
 	/**
 	 * Checks whether or not a pending intent exists.
-	 * 
+	 *
 	 * @return true if a pending intent exists, false otherwise.
 	 */
 	public boolean hasPendingIntent()

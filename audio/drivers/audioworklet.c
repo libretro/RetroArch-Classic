@@ -138,7 +138,7 @@ static void audioworklet_processor_inited_cb(EMSCRIPTEN_WEBAUDIO_T context, bool
       return;
    }
 
-   worklet_node = emscripten_create_wasm_audio_worklet_node(context, "retroarch", &opts, audioworklet_process_cb, audioworklet);
+   worklet_node = emscripten_create_wasm_audio_worklet_node(context, "retroarch-classic", &opts, audioworklet_process_cb, audioworklet);
    emscripten_audio_node_connect(worklet_node, context, 0, 0);
 
    audioworklet->init_done = true;
@@ -147,7 +147,7 @@ static void audioworklet_processor_inited_cb(EMSCRIPTEN_WEBAUDIO_T context, bool
 static void audioworklet_thread_inited_cb(EMSCRIPTEN_WEBAUDIO_T context, bool success, void *data)
 {
    audioworklet_data_t *audioworklet = (audioworklet_data_t*)data;
-   WebAudioWorkletProcessorCreateOptions opts = { "retroarch", 0 };
+   WebAudioWorkletProcessorCreateOptions opts = { "retroarch-classic", 0 };
 
    if (success)
       emscripten_create_wasm_audio_worklet_processor_async(context, &opts,
