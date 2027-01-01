@@ -178,7 +178,7 @@ static void *ja_init(const char *device,
    jd->cond_lock = slock_new();
 #endif
 
-   jd->client = jack_client_open("RetroArch", JackNullOption, NULL);
+   jd->client = jack_client_open("RetroArch Classic", JackNullOption, NULL);
    if (!jd->client)
       goto error;
 

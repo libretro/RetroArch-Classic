@@ -1485,8 +1485,8 @@ static bool video_shader_write_referenced_preset(
     * preset don't save a reference
     * TODO/FIXME - remove once we don't write this preset anymore */
    if (!strncmp(path_basename_nocompression(shader->loaded_preset_path),
-            "retroarch",
-            STRLEN_CONST("retroarch")))
+            "retroarch-classic",
+            STRLEN_CONST("retroarch-classic")))
    {
       RARCH_WARN("[Shaders] Saving full preset because "
             "a reference to the "
@@ -2940,7 +2940,7 @@ bool video_shader_combine_preset_and_apply(
    const char *preset_ext                = video_shader_get_preset_extension(type);
    struct video_shader *shader_to_append = (struct video_shader*) calloc(1, sizeof(*shader_to_append));
    struct video_shader *combined_shader  = (struct video_shader*) calloc(1, sizeof(*combined_shader));
-   size_t _len = strlcpy(combined_preset_name, "retroarch", sizeof(combined_preset_name));
+   size_t _len = strlcpy(combined_preset_name, "retroarch-classic", sizeof(combined_preset_name));
    strlcpy(combined_preset_name + _len, preset_ext, sizeof(combined_preset_name) - _len);
    fill_pathname_join(combined_preset_path, temp_dir, combined_preset_name, sizeof(combined_preset_path));
 

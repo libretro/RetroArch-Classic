@@ -89,9 +89,9 @@
 #endif
 
 #if defined(IS_SALAMANDER)
-#define FILE_PATH_PROGRAM_NAME "RetroArch Salamander"
+#define FILE_PATH_PROGRAM_NAME "RetroArch Classic Salamander"
 #else
-#define FILE_PATH_PROGRAM_NAME "RetroArch"
+#define FILE_PATH_PROGRAM_NAME "RetroArch Classic"
 #endif
 
 typedef struct verbosity_state

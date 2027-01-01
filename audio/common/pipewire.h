@@ -26,7 +26,7 @@
 #include <lists/string_list.h>
 
 
-#define PW_RARCH_APPNAME                   "RetroArch"
+#define PW_RARCH_APPNAME                   "RetroArch Classic"
 
 /* String literals are part of the PipeWire specification */
 #define PW_RARCH_MEDIA_TYPE_AUDIO          "Audio"

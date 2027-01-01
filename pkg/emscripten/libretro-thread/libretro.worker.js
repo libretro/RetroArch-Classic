@@ -271,16 +271,16 @@ async function indexMigrateTree(dir, maxDepth) {
 
 // look for and migrate any data to the OPFS from the old BrowserFS in IndexedDB
 async function tryMigrateFromIdbfs() {
-	if (await FS.stat("/retroarch/.migration-finished") == "file" || !(await idbExists("RetroArch", "RetroArch"))) return;
+	if (await FS.stat("/retroarch-classic/.migration-finished") == "file" || !(await idbExists("RetroArch", "RetroArch"))) return;
 	debugLog("Migrating data from BrowserFS IndexedDB");
-	await initBfsIdbfs("RetroArch");
+	await initBfsIdbfs("RetroArchClassic");
 	const files = await indexMigrateTree("/", 5);
 	await migrateFiles(files);
-	await FS.writeFile("/retroarch/.migration-finished", new Uint8Array());
+	await FS.writeFile("/retroarch-classic/.migration-finished", new Uint8Array());
 	BFSDB.close();
 	await sleep(100); // above method might need extra time, and indexedDB.deleteDatabase only gives us one shot
 	try {
-		await deleteIdb("RetroArch");
+		await deleteIdb("RetroArchClassic");
 	} catch (e) {
 		debugLog("Warning: failed to delete old IndexedDB, probably doesn't matter.", e);
 	}

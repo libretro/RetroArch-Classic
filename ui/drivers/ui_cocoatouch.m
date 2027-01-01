@@ -682,7 +682,7 @@ enum
    config.installPath = crashReportsPath;
    KSCrashReportStoreConfiguration *storeConfig = [KSCrashReportStoreConfiguration new];
    storeConfig.reportsPath = crashReportsPath;
-   storeConfig.appName = @"RetroArch";
+   storeConfig.appName = @"RetroArch Classic";
    storeConfig.maxReportCount = 10; /* Keep last 10 crash reports */
    config.reportStoreConfiguration = storeConfig;
 
@@ -778,7 +778,7 @@ enum
    [self initKSCrash];
 #endif
 
-   char arguments[]   = "retroarch";
+   char arguments[]   = "retroarch-classic";
    char       *argv[] = {arguments,   NULL};
    int argc           = 1;
    apple_platform     = self;
@@ -1038,7 +1038,7 @@ enum
 }
 
 -(BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey, id> *)options {
-    if ([[url scheme] isEqualToString:@"retroarch"])
+    if ([[url scheme] isEqualToString:@"retroarch-classic"])
         return [self openRetroArchURL:url];
 
    NSFileManager *manager = [NSFileManager defaultManager];

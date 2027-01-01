@@ -366,7 +366,7 @@ static bool screenshot_dump(
                }
 
                if (string_is_empty(sysinfo.library_name))
-                  screenshot_name = "RetroArch";
+                  screenshot_name = "RetroArch Classic";
                else
                   screenshot_name = sysinfo.library_name;
             }

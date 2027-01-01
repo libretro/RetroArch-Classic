@@ -34,7 +34,7 @@
 
 #define SPLASH_SHM_NAME "retroarch-wayland-vk-splash"
 
-#define WINDOW_TITLE "RetroArch"
+#define WINDOW_TITLE "RetroArch Classic"
 
 #ifdef HAVE_LIBDECOR_H
 #include <libdecor.h>

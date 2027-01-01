@@ -63,7 +63,7 @@ bool dbus_screensaver_inhibit(void)
 {
    bool ret           = false;
 #ifdef HAVE_DBUS
-   const char *app    = "RetroArch";
+   const char *app    = "RetroArch Classic";
    const char *reason = "Playing a game";
    DBusMessage   *msg = NULL;
    DBusMessage *reply = NULL;

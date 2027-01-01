@@ -2952,7 +2952,7 @@ static bool menu_shader_manager_save_preset_internal(
    if (!string_is_empty(basename))
       _len = strlcpy(fullname, basename, sizeof(fullname));
    else
-      _len = strlcpy(fullname, "retroarch", sizeof(fullname));
+      _len = strlcpy(fullname, "retroarch-classic", sizeof(fullname));
    strlcpy(fullname + _len,
          video_shader_get_preset_extension(type),
          sizeof(fullname) - _len);

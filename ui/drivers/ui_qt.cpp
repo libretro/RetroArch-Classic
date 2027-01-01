@@ -4414,7 +4414,7 @@ static void* ui_application_qt_initialize(void)
 {
    /* These must last for the lifetime of the QApplication */
    static int app_argc     = 1;
-   static char app_name[]  = "retroarch";
+   static char app_name[]  = "retroarch-classic";
    static char *app_argv[] = { app_name, NULL };
 
    app_handler             = new AppHandler();
@@ -4429,7 +4429,7 @@ static void* ui_application_qt_initialize(void)
    ui_application.app = new QApplication(app_argc, app_argv);
    QApplication::setStyle("fusion");
    ui_application.app->setOrganizationName("libretro");
-   ui_application.app->setApplicationName("RetroArch");
+   ui_application.app->setApplicationName("RetroArch Classic");
    ui_application.app->setApplicationVersion(PACKAGE_VERSION);
    ui_application.app->connect(ui_application.app, SIGNAL(lastWindowClosed()),
          app_handler, SLOT(onLastWindowClosed()));
@@ -4765,7 +4765,7 @@ static void* ui_companion_qt_init(void)
    mainwindow->setGeometry(QStyle::alignedRect(Qt::LeftToRight,
             Qt::AlignCenter, mainwindow->size(), desktopRect));
 
-   mainwindow->setWindowTitle("RetroArch");
+   mainwindow->setWindowTitle("RetroArch Classic");
    mainwindow->setDockOptions(QMainWindow::AnimatedDocks
                             | QMainWindow::AllowNestedDocks
                             | QMainWindow::AllowTabbedDocks

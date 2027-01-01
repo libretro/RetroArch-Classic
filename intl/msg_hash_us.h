@@ -11266,7 +11266,7 @@ MSG_HASH(
    )
 MSG_HASH(
    MENU_ENUM_LABEL_CHEAT_HANDLER_TYPE_RETRO,
-   "RetroArch"
+   "RetroArch Classic"
    )
 MSG_HASH(
    MENU_ENUM_LABEL_CHEAT_MEMORY_SIZE_1,
@@ -15208,7 +15208,7 @@ MSG_HASH(
    )
 MSG_HASH(
    MSG_PROGRAM,
-   "RetroArch"
+   "RetroArch Classic"
    )
 MSG_HASH(
    MSG_READING_FIRST_DATA_TRACK,

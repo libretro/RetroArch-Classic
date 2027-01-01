@@ -269,7 +269,7 @@ static void frontend_gx_get_env(int *argc, char *argv[],
    if (slash)
       *slash = '\0';
    fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_PORT],
-      g_defaults.dirs[DEFAULT_DIR_PORT], "retroarch",
+      g_defaults.dirs[DEFAULT_DIR_PORT], "retroarch-classic",
       sizeof(g_defaults.dirs[DEFAULT_DIR_PORT]));
 
    /* System paths */

@@ -44,8 +44,8 @@
         [_webDAVServer stop];
     }
     NSDictionary *webDAVSeverOptions = @{
-        GCDWebServerOption_ServerName : @"RetroArch",
-        GCDWebServerOption_BonjourName : @"RetroArch",
+        GCDWebServerOption_ServerName : @"RetroArchClassic",
+        GCDWebServerOption_BonjourName : @"RetroArchClassic",
         GCDWebServerOption_BonjourType : @"_webdav._tcp",
         GCDWebServerOption_Port : @(8080)
     };
@@ -55,8 +55,8 @@
         [_webUploader stop];
     }
     NSDictionary *webSeverOptions = @{
-        GCDWebServerOption_ServerName : @"RetroArch",
-        GCDWebServerOption_BonjourName : @"RetroArch",
+        GCDWebServerOption_ServerName : @"RetroArchClassic",
+        GCDWebServerOption_BonjourName : @"RetroArchClassic",
         GCDWebServerOption_BonjourType : @"_http._tcp",
         GCDWebServerOption_Port : @(80)
     };

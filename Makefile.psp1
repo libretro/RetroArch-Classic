@@ -77,7 +77,7 @@ endif
 CFLAGS += $(RARCH_DEFINES)
 
 EXTRA_TARGETS = EBOOT.PBP
-PSP_EBOOT_TITLE = RetroArch PSP1
+PSP_EBOOT_TITLE = RetroArch Classic PSP1
 
 OBJS += griffin/griffin.o
 

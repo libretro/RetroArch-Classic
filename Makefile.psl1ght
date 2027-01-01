@@ -23,7 +23,7 @@ PC_DEVELOPMENT_UDP_PORT		= 3490
 
 CONTENTID		= UP0001-SSNE10001_00-0000000000000001
 APPID                   = SSNE10001
-TITLE                   = Retroarch PSL1GHT
+TITLE                   = RetroArch Classic PSL1GHT
 PACKAGE_BASENAME := $(CLASSIC_LOWER)_psl1ght
 
 ELF_TARGET  := $(CLASSIC_LOWER)_psl1ght.elf

@@ -1841,10 +1841,10 @@ bool win32_window_create(void *data, unsigned style,
    }
 #ifdef LEGACY_WIN32
    main_window.hwnd              = CreateWindowEx(0,
-         "RetroArch", title_local,
+         "RetroArch Classic", title_local,
 #else
    main_window.hwnd              = CreateWindowExW(0,
-         L"RetroArch", title_local,
+         L"RetroArch Classic", title_local,
 #endif
          style,
          fullscreen ? mon_rect->left : g_win32->pos_x,
@@ -2612,7 +2612,7 @@ void win32_window_reset(void)
 void win32_destroy_window(void)
 {
 #ifndef _XBOX
-   UnregisterClass("RetroArch",
+   UnregisterClass("RetroArchClassic",
          GetModuleHandle(NULL));
 #if defined(_WIN32_WINNT) && _WIN32_WINNT >= 0x500 /* 2K */
    UnregisterDeviceNotification(notification_handler);
@@ -2818,7 +2818,7 @@ bool win32_window_init(WNDCLASSEX *wndclass,
    wndclass->style            = CS_HREDRAW | CS_VREDRAW | CS_OWNDC;
    wndclass->hInstance        = GetModuleHandle(NULL);
    wndclass->hCursor          = LoadCursor(NULL, IDC_ARROW);
-   wndclass->lpszClassName    = class_name ? class_name : "RetroArch";
+   wndclass->lpszClassName    = class_name ? class_name : "RetroArchClassic";
    wndclass->hIcon            = LoadIcon(GetModuleHandle(NULL),
          MAKEINTRESOURCE(IDI_ICON));
    wndclass->hIconSm          = (HICON)LoadImage(GetModuleHandle(NULL),

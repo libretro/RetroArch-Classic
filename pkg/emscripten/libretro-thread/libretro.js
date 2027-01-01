@@ -417,7 +417,7 @@ function loadCore(core, args) {
 	// Make the core the selected core in the UI.
 	const coreTitle = libretroCores[core];
 	if (coreTitle) coreSelectorCurrent.textContent = coreTitle;
-	const fileExt = (core == "retroarch") ? ".js" : "_libretro.js";
+	const fileExt = (core == "retroarch-classic") ? ".js" : "_libretro.js";
 	downloadScript("./" + core + fileExt).then(blob => {
 		loadCoreFromUrl(URL.createObjectURL(blob), core, args);
 	}).catch(err => {
@@ -506,7 +506,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 		icnAdd.classList.remove("fa-spinner", "fa-spin");
 		icnAdd.classList.add("fa-plus");
 	});
-	
+
 	fileManagerPanel.addEventListener("click", function(e) {
 		fileManagerEvent(e.target);
 	});

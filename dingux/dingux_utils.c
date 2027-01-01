@@ -36,8 +36,8 @@
 
 /* Base path defines */
 #define DINGUX_HOME_ENVAR                 "HOME"
-#define DINGUX_BASE_DIR                   "retroarch"
-#define DINGUX_BASE_DIR_HIDDEN            ".retroarch"
+#define DINGUX_BASE_DIR                   "retroarch-classic"
+#define DINGUX_BASE_DIR_HIDDEN            ".retroarch-classic"
 #define DINGUX_RS90_MEDIA_PATH            "/media"
 #define DINGUX_RS90_DEFAULT_SD_PATH       "/media/mmcblk0p1"
 #define DINGUX_RS90_DATA_PATH             "/media/data"

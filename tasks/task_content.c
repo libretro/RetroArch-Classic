@@ -1337,7 +1337,7 @@ static void content_load_init_wrap(
       int *argc, char **argv)
 {
    *argc = 0;
-   argv[(*argc)++] = strldup("retroarch", sizeof("retroarch"));
+   argv[(*argc)++] = strldup("retroarch-classic", sizeof("retroarch-classic"));
 
    if (args->content_path)
    {

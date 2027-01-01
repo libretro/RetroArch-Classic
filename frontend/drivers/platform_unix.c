@@ -421,7 +421,7 @@ static void jni_thread_destruct(void *value)
 
 static void android_app_entry(void *data)
 {
-   char arguments[]  = "retroarch";
+   char arguments[]  = "retroarch-classic";
    char      *argv[] = {arguments,   NULL};
    int          argc = 1;
 

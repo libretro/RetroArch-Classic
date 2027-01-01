@@ -170,8 +170,8 @@ static void x11_set_window_class(Display *dpy, Window win)
 {
    XClassHint hint;
 
-   hint.res_name   = (char*)"retroarch"; /* Broken header. */
-   hint.res_class  = (char*)"retroarch";
+   hint.res_name   = (char*)"retroarch-classic"; /* Broken header. */
+   hint.res_class  = (char*)"retroarch-classic";
    XSetClassHint(dpy, win, &hint);
 }
 

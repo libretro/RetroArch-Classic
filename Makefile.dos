@@ -113,7 +113,7 @@ DATA := data
 INCLUDES :=	include
 EXEFS_SRC := exefs_src
 
-APP_TITLE := RetroArch
+APP_TITLE := RetroArch Classic
 APP_VERSION := $(RARCH_VERSION)
 APP_AUTHOR := libretro Team
 APP_ICON := pkg/libnx/$(CLASSIC_LOWER).jpg

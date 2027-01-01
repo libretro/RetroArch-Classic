@@ -628,7 +628,7 @@ static void connmanctl_tether_start_stop(void *data, bool start, char* configfil
                configfile);
 
          strlcpy(ap_name, "LakkaAccessPoint", sizeof(ap_name));
-         strlcpy(pass_key, "RetroArch",       sizeof(pass_key));
+         strlcpy(pass_key, "RetroArchClassic",       sizeof(pass_key));
 
          fprintf(command_file, "APNAME=%s\nPASSWORD=%s", ap_name, pass_key);
 

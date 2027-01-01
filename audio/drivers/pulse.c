@@ -199,7 +199,7 @@ static void *pulse_init(const char *device, unsigned rate,
    if (!pa->mainloop)
       goto error;
 
-   pa->context = pa_context_new(pa_threaded_mainloop_get_api(pa->mainloop), "RetroArch");
+   pa->context = pa_context_new(pa_threaded_mainloop_get_api(pa->mainloop), "RetroArch Classic");
    if (!pa->context)
       goto error;
 

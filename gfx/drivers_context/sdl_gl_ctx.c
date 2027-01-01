@@ -214,7 +214,7 @@ static bool sdl_ctx_set_video_mode(void *data,
    else
    {
       unsigned display          = video_monitor_index;
-      sdl->win                  = SDL_CreateWindow("RetroArch",
+      sdl->win                  = SDL_CreateWindow("RetroArch Classic",
             SDL_WINDOWPOS_UNDEFINED_DISPLAY(display),
             SDL_WINDOWPOS_UNDEFINED_DISPLAY(display),
             width, height,

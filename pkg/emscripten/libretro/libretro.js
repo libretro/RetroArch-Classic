@@ -47,7 +47,7 @@ var ModuleBase = {
 function cleanupStorage() {
    localStorage.clear();
    if (BrowserFS.FileSystem.IndexedDB.isAvailable()) {
-      var req = indexedDB.deleteDatabase("RetroArch");
+      var req = indexedDB.deleteDatabase("RetroArchClassic");
       req.onsuccess = function() {
          console.log("Deleted database successfully");
       };
@@ -86,7 +86,7 @@ function idbfsInit() {
                   });
                }
             },
-            "RetroArch"));
+            "RetroArchClassic"));
    }
 }
 
