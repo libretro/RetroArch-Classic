@@ -1,4 +1,5 @@
-# Future
+# 1.24.0
+- ANDROID: Fix CVE‑2026‑107050 by removing the ability to sideload cores on Android, if a developer requires this function you may directly write the cores to the appropriate filesystem location or build a modified APK.
 
 # 1.22.1
 - ANDROID: OnNewIntent handler to allow launchers start new content without closing first
