@@ -266,37 +266,40 @@ async function fileManagerEvent(target) {
 	let data;
 	switch (action) {
 		case "upload_saves":
-			await uploadFilesToDir("/retroarch/saves");
+			await uploadFilesToDir("/retroarch-classic/saves");
 			break;
 		case "upload_states":
-			await uploadFilesToDir("/retroarch/states");
+			await uploadFilesToDir("/retroarch-classic/states");
 			break;
 		case "upload_system":
-			await uploadFilesToDir("/retroarch/system");
+			await uploadFilesToDir("/retroarch-classic/system");
 			break;
 		case "download_sss":
-			data = await helper.zipDirs("/retroarch/saves", "/retroarch/states", "/retroarch/screenshots");
-			downloadFile(data, "saves_states_screenshots.zip", "application/zip");
+			data = await helper.zipDirs("/retroarch/saves", "/retroarch-classic/states", "/retroarch-classic/screenshots");
+			downloadFile(data, "saves_states_screenshots.zip", "application-classic/zip");
 			break;
 		case "download_all":
-			data = await helper.zipDirs("/retroarch/saves", "/retroarch/states", "/retroarch/screenshots", "/retroarch/content");
+			data = await helper.zipDirs("/retroarch-classic/saves", "/retroarch-classic/states", "/retroarc-classich/screenshots", "/retroarch-classic/content");
 			downloadFile(data, "all.zip", "application/zip");
 			break;
 		case "delete_sss":
-			await FS.rm("/retroarch/saves", "/retroarch/states", "/retroarch/screenshots");
+			await FS.rm("/retroarch-classic/saves", "/retroarch-classic/states", "/retroarch-classic/screenshots");
 			break;
 		case "delete_content":
-			await FS.rm("/retroarch/content");
+			await FS.rm("/retroarch-classic/content");
 			break;
 		case "delete_config":
-			await FS.rm("/.config/retroarch");
+			await FS.rm("/.config/retroarch-classic");
 			break;
 		case "delete_assets":
-			await FS.rm("/retroarch/.bundle-timestamp", "/retroarch/assets", "/retroarch/autoconfig",
-			            "/retroarch/database", "/retroarch/filters", "/retroarch/info", "/retroarch/overlays", "/retroarch/shaders");
+			await FS.rm("/retroarch-classic/.bundle-timestamp",
+                    "/retroarch-classic/assets", "/retroarch-classic/autoconfig",
+			            "/retroarch-classic/database",
+                    "/retroarch-classic/filters", "/retroarch-classic/info",
+                    "/retroarch-classic/overlays", "/retroarch-classic/shaders");
 			break;
 		case "delete_all":
-			await FS.rm("/retroarch", "/.config/retroarch");
+			await FS.rm("/retroarch-classic", "/.config/retroarch-classic");
 			break;
 	}
 	target.classList.remove("disabled");

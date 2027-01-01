@@ -51,7 +51,7 @@
       <pic src="previews/retroarch.png"/>
     </previewpics>
 
-    <info name="RetroArch documentation" type="text/html" src="/mnt/utmp/retroarch/readme.html"/>
+    <info name="RetroArch documentation" type="text/html" src="/mnt/utmp/retroarch-classic/readme.html"/>
 
     <categories>
       <!-- http://standards.freedesktop.org/menu-spec/latest/apa.html -->
@@ -66,7 +66,7 @@
   <application id="retroarch.lifning.002" appdata="retroarch">
 
     <exec command="scripts/retroarch-phoenix.sh"/>
-  
+
     <author name="Libretro" website="https://www.retroarch.com"/>
 
     <version major="0" minor="9" release="7" build="1"/>

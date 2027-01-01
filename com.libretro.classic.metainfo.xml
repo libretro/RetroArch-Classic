@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2019 Rob Loach <robloach@gmail.com> -->
 <component type="desktop-application">
-  <id>com.libretro.RetroArch</id>
-  <launchable type="desktop-id">com.libretro.RetroArch.desktop</launchable>
+  <id>com.libretro.classic</id>
+  <launchable type="desktop-id">com.libretro.classic.desktop</launchable>
   <name>RetroArch</name>
   <summary>Frontend for emulators, game engines and media players</summary>
   <developer_name>libretro</developer_name>

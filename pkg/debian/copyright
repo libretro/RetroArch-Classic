@@ -10,7 +10,7 @@ Files: *
 Copyright: 2010-2015 The RetroArch Team
                Hans-Kristian Arntzen (Themaister) (main code) <maister@archlinux.us>
                Daniel De Matteis (Squarepusher aka twinaphex) (maintainer) <libretro@gmail.com>
-               others, see `/usr/share/doc/retroarch/AUTHORS'
+               others, see `/usr/share/doc/retroarch-classic/AUTHORS'
 License: GPL-3+
 
 Files: libretro.h

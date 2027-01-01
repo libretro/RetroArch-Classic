@@ -1,4 +1,4 @@
-title=retroarch
-description=retroarch
-exec=/mnt/emus/retroarch/retroarch
+title=retroarch-classic
+description=retroarch-classic
+exec=/mnt/emus/retroarch-classic/retroarch-classic
 clock=702

@@ -545,7 +545,7 @@
 					"-DHAVE_BTSTACK",
 					"-DHAVE_KEYMAPPER",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.libretro.RetroArchiOS10;
+				PRODUCT_BUNDLE_IDENTIFIER = com.libretro.classiciOS10;
 				PRODUCT_NAME = "RetroArch iOS10";
 				PROVISIONING_PROFILE = "";
 				VALID_ARCHS = "armv7 arm64";
@@ -720,7 +720,7 @@
 					"-DHAVE_BTSTACK",
 					"-DHAVE_KEYMAPPER",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.libretro.RetroArchiOS10;
+				PRODUCT_BUNDLE_IDENTIFIER = com.libretro.classiciOS10;
 				PRODUCT_NAME = "RetroArch iOS10";
 				PROVISIONING_PROFILE = "";
 				VALID_ARCHS = "armv7 arm64";

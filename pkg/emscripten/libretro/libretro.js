@@ -153,9 +153,9 @@ function mountBrowserFS() {
    }, '/home');
 
    // create fake core files for RetroArch
-   Module.FS.writeFile("/home/web_user/retroarch/cores/" + currentCore + "_libretro.core", new Uint8Array());
+   Module.FS.writeFile("/home/web_user/retroarch-classic/cores/" + currentCore + "_libretro.core", new Uint8Array());
    for (let core of Object.keys(libretroCores)) {
-      Module.FS.writeFile("/home/web_user/retroarch/cores/" + core + "_libretro.core", new Uint8Array());
+      Module.FS.writeFile("/home/web_user/retroarch-classic/cores/" + core + "_libretro.core", new Uint8Array());
    }
 }
 
@@ -168,10 +168,10 @@ function setupFileSystem() {
    // create an XmlHttpRequest filesystem for core assets
    var xfs = new BrowserFS.FileSystem.XmlHttpRequest(".index-xhr", "assets/cores/");
 
-   mfs.mount('/home/web_user/retroarch', zipfs);
-   mfs.mount('/home/web_user/retroarch/cores', new BrowserFS.FileSystem.InMemory());
-   mfs.mount('/home/web_user/retroarch/userdata', afs);
-   mfs.mount('/home/web_user/retroarch/userdata/content/downloads', xfs);
+   mfs.mount('/home/web_user/retroarch-classic', zipfs);
+   mfs.mount('/home/web_user/retroarch-classic/cores', new BrowserFS.FileSystem.InMemory());
+   mfs.mount('/home/web_user/retroarch-classic/userdata', afs);
+   mfs.mount('/home/web_user/retroarch-classic/userdata/content/downloads', xfs);
    BrowserFS.initialize(mfs);
    mountBrowserFS();
 
@@ -241,7 +241,7 @@ function uploadData(data, name) {
    var data = Module.FS.readFile(name, {
       encoding: 'binary'
    });
-   Module.FS.writeFile('/home/web_user/retroarch/userdata/content/' + name, data, {
+   Module.FS.writeFile('/home/web_user/retroarch-classic/userdata/content/' + name, data, {
       encoding: 'binary'
    });
    Module.FS.unlink(name);
@@ -320,7 +320,7 @@ $(function() {
       if (!core) return;
       localStorage.setItem("core", core);
       if (Module && retroArchRunning) {
-         Module.retroArchSend("LOAD_CORE /home/web_user/retroarch/cores/" + core + "_libretro.core");
+         Module.retroArchSend("LOAD_CORE /home/web_user/retroarch-classic/cores/" + core + "_libretro.core");
 
          // maybe RetroArch crashed? reload if RetroArch doesn't exit within a second.
          if (reloadTimeout) clearTimeout(reloadTimeout);
@@ -355,7 +355,7 @@ function loadCore(core, args) {
    var coreTitle = $('#core-selector a[data-core="' + core + '"]').addClass('active').text();
    $('#dropdownMenu1').text(coreTitle);
 
-   ModuleBase.arguments = args || ["-v", "--menu", "-c", "/home/web_user/retroarch/userdata/retroarch-classic.cfg"];
+   ModuleBase.arguments = args || ["-v", "--menu", "-c", "/home/web_user/retroarch-classic/userdata/retroarch-classic.cfg"];
    ModuleBase.preRun = [modulePreRun];
    ModuleBase.canvas = canvas;
    ModuleBase.corePath = "/home/web_user/retroarch/cores/" + core + "_libretro.core";

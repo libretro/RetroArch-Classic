@@ -165,12 +165,12 @@ FS.stat = async function(path) {
 async function listInstalledCores() {
 	loadScripts("core_list.js");
 	const cores = Object.keys(libretroCores);
-	const coreFiles = (await FS.readdir("/retroarch/cores") || []).map(i => i.slice(0, -14)); // remove "_libretro.core"
+	const coreFiles = (await FS.readdir("/retroarch-classic/cores") || []).map(i => i.slice(0, -14)); // remove "_libretro.core"
 	for (let core of cores) {
-		if (!coreFiles.includes(core)) await FS.writeFile("/retroarch/cores/" + core + "_libretro.core", new Uint8Array());
+		if (!coreFiles.includes(core)) await FS.writeFile("/retroarch-classic/cores/" + core + "_libretro.core", new Uint8Array());
 	}
 	for (let core of coreFiles) {
-		if (!cores.includes(core)) await FS.rm("/retroarch/cores/" + core + "_libretro.core");
+		if (!cores.includes(core)) await FS.rm("/retroarch-classic/cores/" + core + "_libretro.core");
 	}
 }
 

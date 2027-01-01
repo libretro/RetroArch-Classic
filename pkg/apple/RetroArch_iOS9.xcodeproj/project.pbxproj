@@ -568,7 +568,7 @@
 					"-DHAVE_BTSTACK",
 					"-DHAVE_KEYMAPPER",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.libretro.RetroArchiOS9S;
+				PRODUCT_BUNDLE_IDENTIFIER = com.libretro.classiciOS9S;
 				PRODUCT_NAME = RetroArchiOS9;
 				PROVISIONING_PROFILE = "";
 				VALID_ARCHS = armv7;
@@ -739,7 +739,7 @@
 					"-DHAVE_BTSTACK",
 					"-DHAVE_KEYMAPPER",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.libretro.RetroArchiOS9S;
+				PRODUCT_BUNDLE_IDENTIFIER = com.libretro.classiciOS9S;
 				PRODUCT_NAME = RetroArchiOS9;
 				PROVISIONING_PROFILE = "";
 				VALID_ARCHS = armv7;

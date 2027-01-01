@@ -793,11 +793,11 @@ enum
       NSString *cachesDirectory = [paths firstObject];
 
       // Define the original and new file paths
-      NSString *originalPath = [cachesDirectory stringByAppendingPathComponent:@"RetroArch/config/retroarch-classic.cfg"];
+      NSString *originalPath = [cachesDirectory stringByAppendingPathComponent:@"RetroArch-Classic/config/retroarch-classic.cfg"];
       NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
       [dateFormatter setDateFormat:@"HHmm-yyMMdd"];
       NSString *timestamp = [dateFormatter stringFromDate:[NSDate date]];
-      NSString *newPath = [cachesDirectory stringByAppendingPathComponent:[NSString stringWithFormat:@"RetroArch/config/RetroArch-%@.cfg", timestamp]];
+      NSString *newPath = [cachesDirectory stringByAppendingPathComponent:[NSString stringWithFormat:@"RetroArch-Classic/config/RetroArch-%@.cfg", timestamp]];
 
       // File manager instance
       NSFileManager *fileManager = [NSFileManager defaultManager];

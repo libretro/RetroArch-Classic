@@ -438,7 +438,7 @@ static bool gl_glsl_compile_shader(glsl_shader_data_t *glsl,
       XXH64_hash_t const hash =
          gl_glsl_hash_shader(source, ARRAY_SIZE(source));
       snprintf(save_path, sizeof(save_path),
-            "/data/retroarch/temp/%lx.sb", hash);
+            "/data/retroarch-classic/temp/%lx.sb", hash);
       if (gl_glsl_load_binary_shader(shader, save_path))
          return true;
    }

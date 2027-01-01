@@ -38,7 +38,7 @@ To build libretro cores:
     bundle named modules. (e.g. RetroArch-Classic.app/modules/vba_next_libretro.dylib).
 
 Paths:
-    /var/mobile/Library/RetroArch: Will be created to store both saved games and the retroarch.cfg.
+    /var/mobile/Library/RetroArch: Will be created to store both saved games and the retroarch-classic.cfg.
     /var/mobile/RetroArchGames:    If this exists and is a directory it will be used as the root for game browsing.
     /var/mobile:                   If RetroArchGames does not exist this will be used as the root for game browsing,
                                    if another browser root is desired make RetroArchGames a symlink to the preferred path.

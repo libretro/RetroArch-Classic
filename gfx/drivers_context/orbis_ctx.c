@@ -158,7 +158,7 @@ static void *orbis_ctx_init(void *video_driver)
 
 #if defined(HAVE_OOSDK)
    memset(&ctx_orbis->shdr_cache_config, 0, sizeof(ctx_orbis->shdr_cache_config));
-   shdr_cache_dir                   = "/data/retroarch/temp/";
+   shdr_cache_dir                   = "/data/retroarch-classic/temp/";
    ctx_orbis->shdr_cache_config.ver = 0x00010064;
    snprintf(ctx_orbis->shdr_cache_config.cache_dir,
          strlen(shdr_cache_dir) + 1, "%s",

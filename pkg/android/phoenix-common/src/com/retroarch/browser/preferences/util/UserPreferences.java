@@ -28,9 +28,9 @@ public final class UserPreferences
 
 	/**
 	 * Retrieves the path to the default location of the libretro config.
-	 * 
+	 *
 	 * @param ctx the current {@link Context}
-	 * 
+	 *
 	 * @return the path to the default location of the libretro config.
 	 */
 	public static String getDefaultConfigPath(Context ctx)
@@ -66,7 +66,7 @@ public final class UserPreferences
 		}
 		else // Using global config.
 		{
-			append_path = File.separator + "retroarch.cfg";
+			append_path = File.separator + "retroarch-classic.cfg";
 		}
 
 		if (external != null)
@@ -113,7 +113,7 @@ public final class UserPreferences
 	/**
 	 * Updates the libretro configuration file
 	 * with new values if version has changed.
-	 * 
+	 *
 	 * @param ctx the current {@link Context}.
 	 */
 	public static void updateConfigFile(Context ctx)
@@ -221,9 +221,9 @@ public final class UserPreferences
 
 	/**
 	 * Sanitizes a libretro core path.
-	 * 
+	 *
 	 * @param path The path to the libretro core.
-	 * 
+	 *
 	 * @return the sanitized libretro path.
 	 */
 	private static String sanitizeLibretroPath(String path)
@@ -239,9 +239,9 @@ public final class UserPreferences
 
 	/**
 	 * Gets a {@link SharedPreferences} instance containing current settings.
-	 * 
+	 *
 	 * @param ctx the current {@link Context}.
-	 * 
+	 *
 	 * @return A SharedPreference instance containing current settings.
 	 */
 	public static SharedPreferences getPreferences(Context ctx)
@@ -251,9 +251,9 @@ public final class UserPreferences
 
 	/**
 	 * Gets the optimal sampling rate for low-latency audio playback.
-	 * 
+	 *
 	 * @param ctx the current {@link Context}.
-	 * 
+	 *
 	 * @return the optimal sampling rate for low-latency audio playback in Hz.
 	 */
 	@TargetApi(17)
@@ -271,9 +271,9 @@ public final class UserPreferences
 
 	/**
 	 * Gets the optimal buffer size for low-latency audio playback.
-	 * 
+	 *
 	 * @param ctx the current {@link Context}.
-	 * 
+	 *
 	 * @return the optimal output buffer size in decimal PCM frames.
 	 */
 	@TargetApi(17)
@@ -299,9 +299,9 @@ public final class UserPreferences
 	 * <p>
 	 * On other devices, it simply returns the regular optimal sampling rate
 	 * as returned by the hardware.
-	 * 
+	 *
 	 * @param ctx The current {@link Context}.
-	 * 
+	 *
 	 * @return the optimal audio sampling rate in Hz.
 	 */
 	private static int getOptimalSamplingRate(Context ctx)

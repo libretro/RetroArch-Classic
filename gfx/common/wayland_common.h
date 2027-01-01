@@ -21,7 +21,7 @@
 
 #include "../../input/common/wayland_common.h"
 
-#define WAYLAND_APP_ID "com.libretro.RetroArch"
+#define WAYLAND_APP_ID "com.libretro.classic"
 
 typedef struct toplevel_listener
 {
