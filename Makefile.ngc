@@ -1,3 +1,6 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 ROOT_DIR                  := .
 DEPS_DIR                  := $(ROOT_DIR)/deps
 DEBUG                     ?= 0
@@ -30,7 +33,7 @@ else ifneq ($(findstring MINGW,$(shell uname -s)),)
    system_platform = win
 endif
 
-TARGET_NAME        := retroarch
+TARGET_NAME        := $(CLASSIC_LOWER)
 
 INCLUDE            :=
 LDFLAGS            :=

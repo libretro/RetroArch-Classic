@@ -6512,7 +6512,7 @@ static void retroarch_print_help(const char *arg0)
          "Path for config file.\n", sizeof(buf) - _len);
 #ifdef _WIN32
    _len += strlcpy(buf + _len, "                                 "
-         "  Defaults to retroarch.cfg in same directory as retroarch.exe.\n"
+         "  Defaults to retroarch-classic.cfg in same directory as retroarch-classic.exe.\n"
          "                                 "
          "  If a default config is not found, the program will attempt to create one.\n"
          , sizeof(buf) - _len);
@@ -6521,15 +6521,15 @@ static void retroarch_print_help(const char *arg0)
          "                                 "
          "  By default looks for config in\n"
          "                                 "
-         "  $XDG_CONFIG_HOME/retroarch/retroarch.cfg,\n"
+         "  $XDG_CONFIG_HOME/retroarch/retroarch-classic.cfg,\n"
          "                                 "
-         "  $HOME/.config/retroarch/retroarch.cfg, and\n"
+         "  $HOME/.config/retroarch/retroarch-classic.cfg, and\n"
          "                                 "
-         "  $HOME/.retroarch.cfg.\n"
+         "  $HOME/.retroarch-classic.cfg.\n"
          "                                 "
          "  If a default config is not found, the program will attempt to create one\n"
          "                                 "
-         "  based on the skeleton config (" GLOBAL_CONFIG_DIR "/retroarch.cfg).\n"
+         "  based on the skeleton config (" GLOBAL_CONFIG_DIR "/retroarch-classic.cfg).\n"
          , sizeof(buf) - _len);
 #endif
    _len += strlcpy(buf + _len, "      --appendconfig=FILE        "

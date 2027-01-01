@@ -19,9 +19,9 @@ if [ -z "$NOCODESIGN" ] ; then
   xcodebuild -verbose -sdk iphoneos -configuration Release CODE_SIGN_IDENTITY="${CODE_SIGN_IDENTITY}" PROVISIONING_PROFILE="$PROVISION_UUID" -project $PROJECT_NAME
 
   echo "CODESIGNING DYNAMIC LIBRARIES AND BUILDING IPA"
-  codesign -fs "$CODE_SIGN_IDENTITY" $BUILD_PATH/RetroArch.app/modules/*.dylib
+  codesign -fs "$CODE_SIGN_IDENTITY" $BUILD_PATH/RetroArch-Classic.app/modules/*.dylib
 
-  xcrun -sdk iphoneos PackageApplication "$BUILD_PATH/RetroArch.app" -o "$BUILD_PATH/RetroArch.ipa" --sign "$CODE_SIGN_IDENTITY" --embed "$BUILD_PATH/RetroArch.app/embedded.mobileprovision"
+  xcrun -sdk iphoneos PackageApplication "$BUILD_PATH/RetroArch-Classic.app" -o "$BUILD_PATH/RetroArch.ipa" --sign "$CODE_SIGN_IDENTITY" --embed "$BUILD_PATH/RetroArch-Classic.app/embedded.mobileprovision"
 else
   xcodebuild -verbose -sdk iphoneos -configuration Release -project $PROJECT_NAME
   echo "Building for Jailbroken system"

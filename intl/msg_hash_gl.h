@@ -15832,7 +15832,7 @@ MSG_HASH(
 #ifdef HAVE_QT
 MSG_HASH(
    MENU_ENUM_LABEL_VALUE_QT_SCAN_FINISHED,
-   "Escaneado finalizado.<br><br>\nPara que o contido se dixitalice correctamente, debes:\n<ul><li>ter un núcleo compatible xa descargado</li>\n<li>ter \"Ficheiros de información do Núcleo \" actualizouse a través do Actualizador en liña</li>\n<li>teñen as \"bases de datos\" actualizadas mediante o Actualizador en liña</li>\n<li>reinicie RetroArch se se acaba de facer algunha das accións anteriores</li></ul>\nFinalmente, o contido debe coincidir coas bases de datos existentes de <a href=\"https://docs.libretro.com/guides/roms-playlists-thumbnails/#sources\">aquí</a>. Se aínda non funciona, considera <a href=\"https://www.github.com/libretro/RetroArch/issues\">enviar un informe de erro</a>."
+   "Escaneado finalizado.<br><br>\nPara que o contido se dixitalice correctamente, debes:\n<ul><li>ter un núcleo compatible xa descargado</li>\n<li>ter \"Ficheiros de información do Núcleo \" actualizouse a través do Actualizador en liña</li>\n<li>teñen as \"bases de datos\" actualizadas mediante o Actualizador en liña</li>\n<li>reinicie RetroArch se se acaba de facer algunha das accións anteriores</li></ul>\nFinalmente, o contido debe coincidir coas bases de datos existentes de <a href=\"https://docs.libretro.com/guides/roms-playlists-thumbnails/#sources\">aquí</a>. Se aínda non funciona, considera <a href=\"https://www.github.com/libretro/RetroArch-Classic/issues\">enviar un informe de erro</a>."
    )
 #endif
 MSG_HASH(

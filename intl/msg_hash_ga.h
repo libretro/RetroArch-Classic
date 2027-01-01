@@ -16140,7 +16140,7 @@ MSG_HASH(
 #ifdef HAVE_QT
 MSG_HASH(
    MENU_ENUM_LABEL_VALUE_QT_SCAN_FINISHED,
-   "Scanadh Críochnaithe.<br><br>\nChun go ndéanfar an t-ábhar a scanadh i gceart, ní mór duit:\n<ul><li>croílár comhoiriúnach a bheith íoslódáilte agat cheana féin</li>\n<li>\"Comhaid Faisnéise Lárnacha\" a bheith nuashonraithe tríd an Nuashonraitheoir Ar Líne</li>\n<li>\"Bunachair Shonraí\" a bheith nuashonraithe tríd an Nuashonraitheoir Ar Líne</li>\n<li>RetroArch a atosú má rinneadh aon cheann de na rudaí thuas díreach</li></ul>\nAr deireadh, ní mór don ábhar a bheith ag teacht le bunachair shonraí atá ann cheana féin ó <a href=\"https://docs.libretro.com/guides/roms-playlists-thumbnails/#sources\">anseo</a>. Mura bhfuil sé ag obair fós, smaoinigh ar <a href=\"https://www.github.com/libretro/RetroArch/issues\">tuairisc fabht a chur isteach</a>."
+   "Scanadh Críochnaithe.<br><br>\nChun go ndéanfar an t-ábhar a scanadh i gceart, ní mór duit:\n<ul><li>croílár comhoiriúnach a bheith íoslódáilte agat cheana féin</li>\n<li>\"Comhaid Faisnéise Lárnacha\" a bheith nuashonraithe tríd an Nuashonraitheoir Ar Líne</li>\n<li>\"Bunachair Shonraí\" a bheith nuashonraithe tríd an Nuashonraitheoir Ar Líne</li>\n<li>RetroArch a atosú má rinneadh aon cheann de na rudaí thuas díreach</li></ul>\nAr deireadh, ní mór don ábhar a bheith ag teacht le bunachair shonraí atá ann cheana féin ó <a href=\"https://docs.libretro.com/guides/roms-playlists-thumbnails/#sources\">anseo</a>. Mura bhfuil sé ag obair fós, smaoinigh ar <a href=\"https://www.github.com/libretro/RetroArch-Classic/issues\">tuairisc fabht a chur isteach</a>."
    )
 #endif
 MSG_HASH(

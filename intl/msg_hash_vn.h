@@ -16128,7 +16128,7 @@ MSG_HASH(
 #ifdef HAVE_QT
 MSG_HASH(
    MENU_ENUM_LABEL_VALUE_QT_SCAN_FINISHED,
-   "Quét hoàn tất.<br><br>\nĐể trò chơi được quét chính xác, bạn phải:\n<ul><li>đã tải về Core tương thích</li>\n<li>cập nhật \"Thông tin tệp Core\" qua Trình cập nhật trực tuyến</li>\n<li>cập nhật \"Cơ sở dữ liệu\" qua Trình cập nhật trực tuyến</li>\n<li>khởi động lại RetroArch nếu vừa thực hiện bất kỳ bước nào ở trên</li></ul>\nCuối cùng, trò chơi phải khớp với cơ sở dữ liệu hiện có từ <a href=\"https://docs.libretro.com/guides/roms-playlists-thumbnails/#sources\">đây</a>. Nếu vẫn không hoạt động, hãy cân nhắc <a href=\"https://www.github.com/libretro/RetroArch/issues\">gửi báo cáo lỗi</a>."
+   "Quét hoàn tất.<br><br>\nĐể trò chơi được quét chính xác, bạn phải:\n<ul><li>đã tải về Core tương thích</li>\n<li>cập nhật \"Thông tin tệp Core\" qua Trình cập nhật trực tuyến</li>\n<li>cập nhật \"Cơ sở dữ liệu\" qua Trình cập nhật trực tuyến</li>\n<li>khởi động lại RetroArch nếu vừa thực hiện bất kỳ bước nào ở trên</li></ul>\nCuối cùng, trò chơi phải khớp với cơ sở dữ liệu hiện có từ <a href=\"https://docs.libretro.com/guides/roms-playlists-thumbnails/#sources\">đây</a>. Nếu vẫn không hoạt động, hãy cân nhắc <a href=\"https://www.github.com/libretro/RetroArch-Classic/issues\">gửi báo cáo lỗi</a>."
    )
 #endif
 MSG_HASH(

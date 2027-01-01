@@ -1,4 +1,7 @@
-TARGET		    := retroarch_orbis
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
+TARGET		    := $(CLASSIC_LOWER)_orbis
 DEBUG               ?= 0
 GRIFFIN_BUILD        = 0
 WHOLE_ARCHIVE_LINK   = 0

@@ -1,4 +1,7 @@
-TARGET = retroarch.exe
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
+TARGET = $(CLASSIC_LOWER).exe
 
 HAVE_SCREENSHOTS = 1
 HAVE_AUDIOMIXER = 1

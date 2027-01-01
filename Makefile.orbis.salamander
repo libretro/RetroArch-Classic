@@ -1,4 +1,7 @@
-TARGET		    := retroarch_orbis_salamander
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
+TARGET		    := $(CLASSIC_LOWER)_orbis_salamander
 
 DEBUG               ?= 0
 

@@ -2830,7 +2830,7 @@ static bool video_shader_load_shader_preset_internal(
  * game-specific:   $CONFIG_DIR/$CORE_NAME/$GAME_NAME.$PRESET_EXT
  *
  * $CONFIG_DIR is expected to be Menu Config directory, or failing that, the
- * directory where retroarch.cfg is stored.
+ * directory where retroarch-classic.cfg is stored.
  *
  * For compatibility purposes with versions 1.8.7 and older, the presets
  * subdirectory on the Video Shader path is used as a fallback directory.

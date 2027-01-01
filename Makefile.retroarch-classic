@@ -1,0 +1,9 @@
+# This effectively is to make transition from RetroArch to RetroArch Classic
+# easier in the makefiles... and later for CMake
+
+CLASSIC_LOWER     := retroarch-classic
+CLASSIC_PROPER_NS := RetroArch-Classic
+CLASSIC_PROPER_SP := RetroArch Classic
+
+CLASSIC_CONFIG    := $(CLASSIC_LOWER).cfg
+CLASSIC_RFQDN     := com.libretro.classic

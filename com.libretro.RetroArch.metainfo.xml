@@ -7,7 +7,7 @@
   <summary>Frontend for emulators, game engines and media players</summary>
   <developer_name>libretro</developer_name>
   <url type="homepage">https://www.retroarch.com</url>
-  <url type="bugtracker">https://github.com/libretro/RetroArch/issues</url>
+  <url type="bugtracker">https://github.com/libretro/RetroArch-Classic/issues</url>
   <url type="help">https://docs.libretro.com</url>
   <url type="faq">https://retroarch.com/?page=faq</url>
   <url type="donation">https://retroarch.com/index.php?page=donate</url>
@@ -42,7 +42,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <releases>
     <release version="1.9.11" date="2021-10-09">
-      <url>https://github.com/libretro/RetroArch/releases/tag/v1.9.11</url>
+      <url>https://github.com/libretro/RetroArch-Classic/releases/tag/v1.9.11</url>
       <description>
         <ul>
           <li>INPUT: Refactor menu toggle combo button logic to allow quit combo button</li>
@@ -54,7 +54,7 @@
       </description>
     </release>
     <release version="1.9.10" date="2021-09-18">
-      <url>https://github.com/libretro/RetroArch/releases/tag/v1.9.10</url>
+      <url>https://github.com/libretro/RetroArch-Classic/releases/tag/v1.9.10</url>
       <description>
         <ul>
           <li>AUDIO/MIXER: Pad sample buffers to prevent potential heap-buffer-overflows when resampling (fixes crash when using 30 kHz menu audio files)</li>
@@ -78,7 +78,7 @@
       </description>
     </release>
     <release version="1.9.9" date="2021-09-05">
-      <url>https://github.com/libretro/RetroArch/releases/tag/v1.9.9</url>
+      <url>https://github.com/libretro/RetroArch-Classic/releases/tag/v1.9.9</url>
       <description>
         <ul>
           <li>AUDIO/MIXER: Ensure than menu sounds are re-enabled when calling CMD_EVENT_AUDIO_REINIT</li>
@@ -104,7 +104,7 @@
       </description>
     </release>
     <release version="1.9.8" date="2021-08-25">
-      <url>https://github.com/libretro/RetroArch/releases/tag/v1.9.8</url>
+      <url>https://github.com/libretro/RetroArch-Classic/releases/tag/v1.9.8</url>
       <description>
         <ul>
           <li>CHEEVOS: Hide challenge indicators when resetting</li>
@@ -140,7 +140,7 @@
       </description>
     </release>
     <release version="1.9.7" date="2021-07-25">
-      <url>https://github.com/libretro/RetroArch/releases/tag/v1.9.7</url>
+      <url>https://github.com/libretro/RetroArch-Classic/releases/tag/v1.9.7</url>
       <description>
         <ul>
           <li>CORE INFO: Automatically disable core info cache when core info directory is read-only</li>
@@ -162,7 +162,7 @@
       </description>
     </release>
     <release version="1.9.6" date="2021-07-04">
-      <url>https://github.com/libretro/RetroArch/releases/tag/v1.9.6</url>
+      <url>https://github.com/libretro/RetroArch-Classic/releases/tag/v1.9.6</url>
       <description>
         <ul>
           <li>ARCHIVE: Fix archive delimiter detection when file path contains no slashes</li>
@@ -191,7 +191,7 @@
       </description>
     </release>
     <release version="1.9.5" date="2021-06-12">
-      <url>https://github.com/libretro/RetroArch/releases/tag/v1.9.5</url>
+      <url>https://github.com/libretro/RetroArch-Classic/releases/tag/v1.9.5</url>
       <description>
         <ul>
           <li>ALSATHREAD: Make alsathread default for all ALSA devices with threads</li>
@@ -212,7 +212,7 @@
       </description>
     </release>
     <release version="1.9.4" date="2021-05-28">
-      <url>https://github.com/libretro/RetroArch/releases/tag/v1.9.4</url>
+      <url>https://github.com/libretro/RetroArch-Classic/releases/tag/v1.9.4</url>
       <description>
         <ul>
           <li>CHEEVOS: update rcheevos to v10.0.0</li>

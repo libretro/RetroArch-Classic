@@ -235,7 +235,7 @@ static bool crt_sr2_init(videocrt_switch_t *p_switch,
       {
          core_name[0]   = '\0';
          content_dir[0] = '\0';
-         /* For Lakka, check a switchres.ini next to user's retroarch.cfg */
+         /* For Lakka, check a switchres.ini next to user's retroarch-classic.cfg */
          fill_pathname_application_data(ra_config_path, PATH_MAX_LENGTH);
          fill_pathname_join(sr_ini_file,
                ra_config_path, "switchres.ini", sizeof(sr_ini_file));

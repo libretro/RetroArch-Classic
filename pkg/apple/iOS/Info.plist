@@ -1528,7 +1528,7 @@
 			<key>UTTypeDescription</key>
 			<string>RetroArch Content File</string>
 			<key>UTTypeIdentifier</key>
-			<string>com.retroarch.exe</string>
+			<string>com.retroarch-classic.exe</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>

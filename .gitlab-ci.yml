@@ -16,14 +16,14 @@ build-retroarch-windows-x64:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    - retroarch.exe
+    - retroarch-classic.exe
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
   script:
     - "MOC=/usr/lib/mxe/usr/x86_64-w64-mingw32.shared/qt5/bin/moc ./configure --host=x86_64-w64-mingw32.shared"
     - "make -j$NUMPROC"
-    - if [ $STRIP_BIN -eq 1 ]; then strip --strip-unneeded retroarch.exe; fi
+    - if [ $STRIP_BIN -eq 1 ]; then strip --strip-unneeded retroarch-classic.exe; fi
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/audio"
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
@@ -34,10 +34,10 @@ build-retroarch-windows-x64:
     - "cd gfx/video_filters && make -j$NUMPROC platform=win compiler=x86_64-w64-mingw32.static-gcc build=release && make -j$NUMPROC platform=win compiler=x86_64-w64-mingw32.static-gcc build=release strip && cd -"
     - "cp -f gfx/video_filters/*.dll ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
-    - "cp -f retroarch.cfg ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/retroarch.default.cfg"
+    - "cp -f retroarch-classic.cfg ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/retroarch.default.cfg"
     - "echo -e '[Paths]\nPlugins = ./' > ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/qt.conf"
     - "/bin/bash /usr/lib/mxe/tools/copydlldeps.sh
-        --infile retroarch.exe
+        --infile retroarch-classic.exe
         --destdir ${MEDIA_PATH}/${CI_PROJECT_NAME}/redist/
         --recursivesrcdir /usr/lib/mxe/usr/x86_64-w64-mingw32.shared/
         --enforcedir /usr/lib/mxe/usr/x86_64-w64-mingw32.shared/qt5/plugins/bearer/
@@ -60,14 +60,14 @@ build-retroarch-windows-i686:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    - retroarch.exe
+    - retroarch-classic.exe
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
   script:
     - "MOC=/usr/lib/mxe/usr/i686-w64-mingw32.shared/qt5/bin/moc ./configure --host=i686-w64-mingw32.shared"
     - "make -j$NUMPROC"
-    - if [ $STRIP_BIN -eq 1 ]; then strip --strip-unneeded retroarch.exe; fi
+    - if [ $STRIP_BIN -eq 1 ]; then strip --strip-unneeded retroarch-classic.exe; fi
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/audio"
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
@@ -78,10 +78,10 @@ build-retroarch-windows-i686:
     - "cd gfx/video_filters && make -j$NUMPROC platform=win compiler=i686-w64-mingw32.static-gcc build=release && make -j$NUMPROC platform=win compiler=i686-w64-mingw32.static-gcc build=release strip && cd -"
     - "cp -f gfx/video_filters/*.dll ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
-    - "cp -f retroarch.cfg ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/retroarch.default.cfg"
+    - "cp -f retroarch-classic.cfg ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/retroarch.default.cfg"
     - "echo -e '[Paths]\nPlugins = ./' > ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/qt.conf"
     - "/bin/bash /usr/lib/mxe/tools/copydlldeps.sh
-        --infile retroarch.exe
+        --infile retroarch-classic.exe
         --destdir ${MEDIA_PATH}/${CI_PROJECT_NAME}/redist/
         --recursivesrcdir /usr/lib/mxe/usr/i686-w64-mingw32.shared/
         --enforcedir /usr/lib/mxe/usr/i686-w64-mingw32.shared/qt5/plugins/bearer/
@@ -111,7 +111,7 @@ build-retroarch-windows-msvc10-x64:
     - $Env:Path += -join(";", "$Env:MSYS_BIN_DIR", ";", "$Env:SDK_BIN_DIR", ";", "$Env:RCEDIT_BIN_DIR", ";", "$Env:PEDEPS_BIN_DIR")
   artifacts:
     paths:
-    - retroarch.exe
+    - retroarch-classic.exe
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
@@ -121,9 +121,9 @@ build-retroarch-windows-msvc10-x64:
       # Build RetroArch
       bash.exe -l -c "make -f Makefile.griffin platform=$Env:MSVC_PLATFORM"
       if ($LastExitCode -ne 0){throw "Failed to build RetroArch"}
-      mt.exe -nologo -manifest "retroarch.exe.manifest" -outputresource:"retroarch.exe;#1"
+      mt.exe -nologo -manifest "retroarch-classic.exe.manifest" -outputresource:"retroarch-classic.exe;#1"
       if ($LastExitCode -ne 0){throw "Failed to add manifest to RetroArch binary"}
-      rcedit-x64.exe "retroarch.exe" --set-icon "media\retroarch.ico"
+      rcedit-x64.exe "retroarch-classic.exe" --set-icon "media\retroarch.ico"
       if ($LastExitCode -ne 0){throw "Failed to set icon of RetroArch binary"}
       # Create .media subdirectories
       New-Item -Path "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/filters/audio" -ItemType Directory
@@ -138,9 +138,9 @@ build-retroarch-windows-msvc10-x64:
       # Copy dll dependencies
       # (note that msvc builds should not have any, but this
       # may change in the future)
-      copypedeps.exe -r retroarch.exe "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist"
+      copypedeps.exe -r retroarch-classic.exe "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist"
       if ($LastExitCode -ne 0){throw "Failed to copy RetroArch dependencies"}
-      Remove-Item "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist/retroarch.exe" -ErrorAction Ignore
+      Remove-Item "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist/retroarch-classic.exe" -ErrorAction Ignore
 
 build-retroarch-windows-msvc10-i686:
   tags:
@@ -160,7 +160,7 @@ build-retroarch-windows-msvc10-i686:
     - $Env:Path += -join(";", "$Env:MSYS_BIN_DIR", ";", "$Env:SDK_BIN_DIR", ";", "$Env:RCEDIT_BIN_DIR", ";", "$Env:PEDEPS_BIN_DIR")
   artifacts:
     paths:
-    - retroarch.exe
+    - retroarch-classic.exe
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
@@ -170,9 +170,9 @@ build-retroarch-windows-msvc10-i686:
       # Build RetroArch
       bash.exe -l -c "make -f Makefile.griffin platform=$Env:MSVC_PLATFORM"
       if ($LastExitCode -ne 0){throw "Failed to build RetroArch"}
-      mt.exe -nologo -manifest "retroarch.exe.manifest" -outputresource:"retroarch.exe;#1"
+      mt.exe -nologo -manifest "retroarch-classic.exe.manifest" -outputresource:"retroarch-classic.exe;#1"
       if ($LastExitCode -ne 0){throw "Failed to add manifest to RetroArch binary"}
-      rcedit-x64.exe "retroarch.exe" --set-icon "media\retroarch.ico"
+      rcedit-x64.exe "retroarch-classic.exe" --set-icon "media\retroarch.ico"
       if ($LastExitCode -ne 0){throw "Failed to set icon of RetroArch binary"}
       # Create .media subdirectories
       New-Item -Path "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/filters/audio" -ItemType Directory
@@ -187,9 +187,9 @@ build-retroarch-windows-msvc10-i686:
       # Copy dll dependencies
       # (note that msvc builds should not have any, but this
       # may change in the future)
-      copypedeps.exe -r retroarch.exe "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist"
+      copypedeps.exe -r retroarch-classic.exe "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist"
       if ($LastExitCode -ne 0){throw "Failed to copy RetroArch dependencies"}
-      Remove-Item "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist/retroarch.exe" -ErrorAction Ignore
+      Remove-Item "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist/retroarch-classic.exe" -ErrorAction Ignore
 
 build-retroarch-windows-msvc05-i686:
   tags:
@@ -210,7 +210,7 @@ build-retroarch-windows-msvc05-i686:
     - $Env:Path += -join(";", "$Env:MSYS_BIN_DIR", ";", "$Env:SDK_BIN_DIR", ";", "$Env:RCEDIT_BIN_DIR", ";", "$Env:PEDEPS_BIN_DIR")
   artifacts:
     paths:
-    - retroarch.exe
+    - retroarch-classic.exe
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
@@ -220,9 +220,9 @@ build-retroarch-windows-msvc05-i686:
       # Build RetroArch
       bash.exe -l -c "make -f Makefile.griffin platform=$Env:MSVC_PLATFORM"
       if ($LastExitCode -ne 0){throw "Failed to build RetroArch"}
-      mt.exe -nologo -manifest "retroarch.exe.manifest" -outputresource:"retroarch.exe;#1"
+      mt.exe -nologo -manifest "retroarch-classic.exe.manifest" -outputresource:"retroarch-classic.exe;#1"
       if ($LastExitCode -ne 0){throw "Failed to add manifest to RetroArch binary"}
-      rcedit-x64.exe "retroarch.exe" --set-icon "media\retroarch.ico"
+      rcedit-x64.exe "retroarch-classic.exe" --set-icon "media\retroarch.ico"
       if ($LastExitCode -ne 0){throw "Failed to set icon of RetroArch binary"}
       # Create .media subdirectories
       New-Item -Path "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/filters/audio" -ItemType Directory
@@ -237,9 +237,9 @@ build-retroarch-windows-msvc05-i686:
       # Copy dll dependencies
       # (note that msvc builds should not have any, but this
       # may change in the future)
-      copypedeps.exe -r retroarch.exe "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist"
+      copypedeps.exe -r retroarch-classic.exe "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist"
       if ($LastExitCode -ne 0){throw "Failed to copy RetroArch dependencies"}
-      Remove-Item "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist/retroarch.exe" -ErrorAction Ignore
+      Remove-Item "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist/retroarch-classic.exe" -ErrorAction Ignore
 
 build-retroarch-linux-x64:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-amd64-ubuntu:xenial-gcc9
@@ -252,7 +252,7 @@ build-retroarch-linux-x64:
   artifacts:
     paths:
     - retroarch
-    - retroarch_qt
+    - retroarch-classic_qt
     - ${MEDIA_PATH}
     expire_in: 10 min
   dependencies: []
@@ -265,7 +265,7 @@ build-retroarch-linux-x64:
     - "make install DESTDIR=${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDirQt prefix=/usr"
     - "rm -rf ${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDirQt/etc"
     - "cd ${MEDIA_PATH}/${CI_PROJECT_NAME}/ && tar -czf AppDirQt.tar.gz AppDirQt && rm -rf AppDirQt && cd -"
-    - "mv -f retroarch retroarch_qt"
+    - "mv -f retroarch retroarch-classic_qt"
     # Non-Qt build
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDir"
     - "make clean"
@@ -308,7 +308,7 @@ build-retroarch-linux-i686:
     - "make install DESTDIR=${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDirQt prefix=/usr"
     - "rm -rf ${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDirQt/etc"
     - "cd ${MEDIA_PATH}/${CI_PROJECT_NAME}/ && tar -czf AppDirQt.tar.gz AppDirQt && rm -rf AppDirQt && cd -"
-    - "mv -f retroarch retroarch_qt"
+    - "mv -f retroarch retroarch-classic_qt"
     # Non-Qt build
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/AppDir"
     - "make clean"
@@ -327,7 +327,7 @@ build-retroarch-linux-i686:
     - "cd gfx/video_filters && make -j$NUMPROC build=release && make -j$NUMPROC build=release strip && cd -"
     - "cp -f gfx/video_filters/*.so ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
-  
+
 .build-retroarch-macos-xcode:
   # Metal/Universal x86_64 arm64 is default
   tags:
@@ -340,17 +340,17 @@ build-retroarch-linux-i686:
   artifacts:
     paths:
     - ${XCPROJECT_NAME}.zip
-    - retroarch-repo/
+    - retroarch-classic-repo/
     expire_in: 10 min
   dependencies: []
   script:
     - xcodebuild -project pkg/apple/${XCPROJECT_NAME}.xcodeproj -config Release -scheme RetroArch -archivePath ${XCARCHIVE_PATH} -xcconfig pkg/apple/${XCCONFIG} archive
     - xcodebuild -exportArchive -archivePath ${XCARCHIVE_PATH}.xcarchive -exportPath . -exportOptionsPlist pkg/apple/OSX/ExportOptions.plist
-    - ditto -c -k --sequesterRsrc --keepParent RetroArch.app ${XCPROJECT_NAME}.zip
-    - mkdir .retroarch-repo
-    - "cp -R ./* .retroarch-repo"
-    - echo '#define GIT_VERSION ' $(git rev-parse --short HEAD) > .retroarch-repo/.git_version.h
-    - "mv .retroarch-repo/ retroarch-repo/"
+    - ditto -c -k --sequesterRsrc --keepParent RetroArch-Classic.app ${XCPROJECT_NAME}.zip
+    - mkdir .retroarch-classic-repo
+    - "cp -R ./* .retroarch-classic-repo"
+    - echo '#define GIT_VERSION ' $(git rev-parse --short HEAD) > .retroarch-classic-repo/.git_version.h
+    - "mv .retroarch-classic-repo/ retroarch-classic-repo/"
 
 # Mac OS Universal, Metal
 build-retroarch-osx-universal-metal:
@@ -397,14 +397,14 @@ build-retroarch-ios-arm64:
     XCDESTINATION: "generic/platform=iOS"
   artifacts:
     paths:
-    - retroarch-repo/
+    - retroarch-classic-repo/
     expire_in: 10 min
   script:
     - xcodebuild -project pkg/apple/${XCPROJECT_NAME}.xcodeproj -destination ${XCDESTINATION} -config Release -scheme "${XCSCHEME}" -xcconfig pkg/apple/iOS/${XCCONFIG} build
-    - mkdir .retroarch-repo
-    - "cp -r ./* .retroarch-repo"
-    - echo '#define GIT_VERSION ' $(git rev-parse --short HEAD) > .retroarch-repo/.git_version.h
-    - "mv .retroarch-repo/ retroarch-repo/"
+    - mkdir .retroarch-classic-repo
+    - "cp -r ./* .retroarch-classic-repo"
+    - echo '#define GIT_VERSION ' $(git rev-parse --short HEAD) > .retroarch-classic-repo/.git_version.h
+    - "mv .retroarch-classic-repo/ retroarch-classic-repo/"
 
 build-retroarch-ios9:
   extends: .build-retroarch-macos-xcode
@@ -416,14 +416,14 @@ build-retroarch-ios9:
     XCSCHEME: "RetroArchiOS9"
   artifacts:
     paths:
-    - retroarch-repo/
+    - retroarch-classic-repo/
     expire_in: 10 min
   script:
     - xcodebuild -project pkg/apple/${XCPROJECT_NAME}.xcodeproj -config Release -scheme "${XCSCHEME}" -xcconfig pkg/apple/iOS/GitLabCI.xcconfig build
-    - mkdir .retroarch-repo
-    - "cp -r ./* .retroarch-repo"
-    - echo '#define GIT_VERSION ' $(git rev-parse --short HEAD) > .retroarch-repo/.git_version.h
-    - "mv .retroarch-repo/ retroarch-repo/"
+    - mkdir .retroarch-classic-repo
+    - "cp -r ./* .retroarch-classic-repo"
+    - echo '#define GIT_VERSION ' $(git rev-parse --short HEAD) > .retroarch-classic-repo/.git_version.h
+    - "mv .retroarch-classic-repo/ retroarch-classic-repo/"
 
 build-retroarch-tvos-arm64:
   extends: build-retroarch-ios-arm64
@@ -547,7 +547,7 @@ build-retroarch-android-normal:
   stage: build
   artifacts:
     paths:
-    - retroarch-precompiled/
+    - retroarch-classic-precompiled/
     expire_in: 10 min
   script:
   script:
@@ -556,16 +556,16 @@ build-retroarch-android-normal:
       cd pkg/android/phoenix
       ./gradlew assembleNormalRelease
       cd -
-      mkdir .retroarch-precompiled
-      cp -r ./* .retroarch-precompiled/
-      mv .retroarch-precompiled/ retroarch-precompiled/
+      mkdir .retroarch-classic-precompiled
+      cp -r ./* .retroarch-classic-precompiled/
+      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
 build-retroarch-android-aarch64:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
   stage: build
   artifacts:
     paths:
-    - retroarch-precompiled/
+    - retroarch-classic-precompiled/
     expire_in: 10 min
   script:
     - |
@@ -573,16 +573,16 @@ build-retroarch-android-aarch64:
       cd pkg/android/phoenix
       ./gradlew assembleAarch64Release
       cd -
-      mkdir .retroarch-precompiled
-      cp -r ./* .retroarch-precompiled/
-      mv .retroarch-precompiled/ retroarch-precompiled/
+      mkdir .retroarch-classic-precompiled
+      cp -r ./* .retroarch-classic-precompiled/
+      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
 build-retroarch-android-ra32:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
   stage: build
   artifacts:
     paths:
-    - retroarch-precompiled/
+    - retroarch-classic-precompiled/
     expire_in: 10 min
   script:
     - |
@@ -590,16 +590,16 @@ build-retroarch-android-ra32:
       cd pkg/android/phoenix
       ./gradlew assembleRa32Release
       cd -
-      mkdir .retroarch-precompiled
-      cp -r ./* .retroarch-precompiled/
-      mv .retroarch-precompiled/ retroarch-precompiled/
+      mkdir .retroarch-classic-precompiled
+      cp -r ./* .retroarch-classic-precompiled/
+      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
 build-retroarch-android-playstore-normal:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
   stage: build
   artifacts:
     paths:
-    - retroarch-precompiled/
+    - retroarch-classic-precompiled/
     expire_in: 10 min
   script:
     - |
@@ -607,16 +607,16 @@ build-retroarch-android-playstore-normal:
       cd pkg/android/phoenix
       ./gradlew bundlePlayStoreNormalRelease
       cd -
-      mkdir .retroarch-precompiled
-      cp -r ./* .retroarch-precompiled/
-      mv .retroarch-precompiled/ retroarch-precompiled/
+      mkdir .retroarch-classic-precompiled
+      cp -r ./* .retroarch-classic-precompiled/
+      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
 build-retroarch-android-playstore-plus:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
   stage: build
   artifacts:
     paths:
-    - retroarch-precompiled/
+    - retroarch-classic-precompiled/
     expire_in: 10 min
   script:
     - |
@@ -624,9 +624,9 @@ build-retroarch-android-playstore-plus:
       cd pkg/android/phoenix
       ./gradlew bundlePlayStorePlusRelease
       cd -
-      mkdir .retroarch-precompiled
-      cp -r ./* .retroarch-precompiled/
-      mv .retroarch-precompiled/ retroarch-precompiled/
+      mkdir .retroarch-classic-precompiled
+      cp -r ./* .retroarch-classic-precompiled/
+      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
 build-static-retroarch-libnx-aarch64:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-libnx-devkitpro:latest
@@ -635,7 +635,7 @@ build-static-retroarch-libnx-aarch64:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch-precompiled/
+    -  retroarch-classic-precompiled/
     expire_in: 10 min
   dependencies: []
   needs:
@@ -644,9 +644,9 @@ build-static-retroarch-libnx-aarch64:
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.libnx -j$NUMPROC ||:"
-    - "mkdir .retroarch-precompiled"
-    - "cp -r ./* .retroarch-precompiled/"
-    - "mv .retroarch-precompiled/ retroarch-precompiled/"
+    - "mkdir .retroarch-classic-precompiled"
+    - "cp -r ./* .retroarch-classic-precompiled/"
+    - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
 build-static-retroarch-dummy-libnx-aarch64:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-libnx-devkitpro:latest
@@ -667,7 +667,7 @@ build-static-retroarch-dummy-libnx-aarch64:
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "mkdir -p ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
-    - "cp -f pkg/libnx/retroarch.jpg ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
+    - "cp -f pkg/libnx/retroarch-classic.jpg ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
 
 build-static-retroarch-psp:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-psp:latest
@@ -676,7 +676,7 @@ build-static-retroarch-psp:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch-precompiled/
+    -  retroarch-classic-precompiled/
     expire_in: 10 min
   dependencies: []
   needs:
@@ -687,9 +687,9 @@ build-static-retroarch-psp:
     - "(cd bootstrap/psp1/kernel_functions_prx/ && make && cd -)"
     # Allow failure since we don't have a core
     - "make -f Makefile.psp1 -j$NUMPROC ||:"
-    - "mkdir .retroarch-precompiled"
-    - "cp -r ./* .retroarch-precompiled/"
-    - "mv .retroarch-precompiled/ retroarch-precompiled/"
+    - "mkdir .retroarch-classic-precompiled"
+    - "cp -r ./* .retroarch-classic-precompiled/"
+    - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
 build-static-retroarch-dummy-psp:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-psp:latest
@@ -720,8 +720,8 @@ build-static-retroarch-vita:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch-precompiled/
-    -  retroarch-precompiled-gl/
+    -  retroarch-classic-precompiled/
+    -  retroarch-classic-precompiled-gl/
     expire_in: 10 min
   dependencies: []
   needs:
@@ -730,14 +730,14 @@ build-static-retroarch-vita:
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.vita -j$NUMPROC ||:"
-    - "mkdir .retroarch-precompiled"
-    - "cp -r ./* .retroarch-precompiled/"
+    - "mkdir .retroarch-classic-precompiled"
+    - "cp -r ./* .retroarch-classic-precompiled/"
     - "make -f Makefile.vita clean"
     - "HAVE_VITAGLES=1 make -f Makefile.vita -j$NUMPROC ||:"
-    - "mkdir .retroarch-precompiled-gl"
-    - "cp -r ./* .retroarch-precompiled-gl/"
-    - "mv .retroarch-precompiled/ retroarch-precompiled/"
-    - "mv .retroarch-precompiled-gl/ retroarch-precompiled-gl/"
+    - "mkdir .retroarch-classic-precompiled-gl"
+    - "cp -r ./* .retroarch-classic-precompiled-gl/"
+    - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
+    - "mv .retroarch-classic-precompiled-gl/ retroarch-classic-precompiled-gl/"
 
 build-static-retroarch-dummy-vita:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-vita:latest
@@ -767,7 +767,7 @@ build-static-retroarch-ps2:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch-precompiled/
+    -  retroarch-classic-precompiled/
     expire_in: 10 min
   dependencies: []
   needs:
@@ -776,9 +776,9 @@ build-static-retroarch-ps2:
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.ps2 -j$NUMPROC ||:"
-    - "mkdir .retroarch-precompiled"
-    - "cp -r ./* .retroarch-precompiled/"
-    - "mv .retroarch-precompiled/ retroarch-precompiled/"
+    - "mkdir .retroarch-classic-precompiled"
+    - "cp -r ./* .retroarch-classic-precompiled/"
+    - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
 build-static-retroarch-dummy-ps2:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-ps2:latest
@@ -800,7 +800,7 @@ build-static-retroarch-psl1ght:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch-precompiled/
+    -  retroarch-classic-precompiled/
     expire_in: 10 min
   dependencies: []
   needs:
@@ -809,9 +809,9 @@ build-static-retroarch-psl1ght:
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.psl1ght -j$NUMPROC ||:"
-    - "mkdir .retroarch-precompiled"
-    - "cp -r ./* .retroarch-precompiled/"
-    - "mv .retroarch-precompiled/ retroarch-precompiled/"
+    - "mkdir .retroarch-classic-precompiled"
+    - "cp -r ./* .retroarch-classic-precompiled/"
+    - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
 build-static-retroarch-dummy-psl1ght:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-psl1ght:latest
@@ -833,7 +833,7 @@ build-static-retroarch-orbis:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch-precompiled/
+    -  retroarch-classic-precompiled/
     expire_in: 10 min
   dependencies: []
   needs:
@@ -842,9 +842,9 @@ build-static-retroarch-orbis:
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.orbis -j$NUMPROC ||:"
-    - "mkdir .retroarch-precompiled"
-    - "cp -r ./* .retroarch-precompiled/"
-    - "mv .retroarch-precompiled/ retroarch-precompiled/"
+    - "mkdir .retroarch-classic-precompiled"
+    - "cp -r ./* .retroarch-classic-precompiled/"
+    - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
 build-static-retroarch-dummy-orbis:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-orbis:latest
@@ -866,16 +866,16 @@ build-static-retroarch-djgpp:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch-precompiled/
+    -  retroarch-classic-precompiled/
     expire_in: 10 min
   dependencies: []
   needs: []
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.dos -j$NUMPROC ||:"
-    - "mkdir .retroarch-precompiled"
-    - "cp -r ./* .retroarch-precompiled/"
-    - "mv .retroarch-precompiled/ retroarch-precompiled/"
+    - "mkdir .retroarch-classic-precompiled"
+    - "cp -r ./* .retroarch-classic-precompiled/"
+    - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
 build-static-retroarch-ctr:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-devkitpro:latest
@@ -884,7 +884,7 @@ build-static-retroarch-ctr:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch-precompiled/
+    -  retroarch-classic-precompiled/
     expire_in: 10 min
   dependencies: []
   needs:
@@ -893,9 +893,9 @@ build-static-retroarch-ctr:
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.ctr -j$NUMPROC USE_CTRULIB_2=1 ||:"
-    - "mkdir .retroarch-precompiled"
-    - "cp -r ./* .retroarch-precompiled/"
-    - "mv .retroarch-precompiled/ retroarch-precompiled/"
+    - "mkdir .retroarch-classic-precompiled"
+    - "cp -r ./* .retroarch-classic-precompiled/"
+    - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
 build-static-retroarch-ctr-legacy:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-devkitpro:ctr-legacy
@@ -904,16 +904,16 @@ build-static-retroarch-ctr-legacy:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch-precompiled/
+    -  retroarch-classic-precompiled/
     expire_in: 10 min
   dependencies: []
   needs: []
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.ctr -j$NUMPROC ||:"
-    - "mkdir .retroarch-precompiled"
-    - "cp -r ./* .retroarch-precompiled/"
-    - "mv .retroarch-precompiled/ retroarch-precompiled/"
+    - "mkdir .retroarch-classic-precompiled"
+    - "cp -r ./* .retroarch-classic-precompiled/"
+    - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
 build-static-retroarch-dummy-ctr:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-devkitpro:latest
@@ -947,7 +947,7 @@ build-static-retroarch-wiiu:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch-precompiled/
+    -  retroarch-classic-precompiled/
     expire_in: 10 min
   dependencies: []
   needs:
@@ -956,9 +956,9 @@ build-static-retroarch-wiiu:
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.wiiu -j$NUMPROC ||:"
-    - "mkdir .retroarch-precompiled"
-    - "cp -r ./* .retroarch-precompiled/"
-    - "mv .retroarch-precompiled/ retroarch-precompiled/"
+    - "mkdir .retroarch-classic-precompiled"
+    - "cp -r ./* .retroarch-classic-precompiled/"
+    - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
 build-static-retroarch-dummy-wiiu:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-wiiu:latest
@@ -989,7 +989,7 @@ build-static-retroarch-wii:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch-precompiled/
+    -  retroarch-classic-precompiled/
     expire_in: 10 min
   dependencies: []
   needs:
@@ -998,9 +998,9 @@ build-static-retroarch-wii:
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.wii -j$NUMPROC EXTERNAL_LIBOGC=1 GX_PTHREAD_LEGACY=0 ||:"
-    - "mkdir .retroarch-precompiled"
-    - "cp -r ./* .retroarch-precompiled/"
-    - "mv .retroarch-precompiled/ retroarch-precompiled/"
+    - "mkdir .retroarch-classic-precompiled"
+    - "cp -r ./* .retroarch-classic-precompiled/"
+    - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
 build-static-retroarch-dummy-wii:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-devkitpro:latest
@@ -1033,7 +1033,7 @@ build-static-retroarch-ngc:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    -  retroarch-precompiled/
+    -  retroarch-classic-precompiled/
     expire_in: 10 min
   dependencies: []
   needs:
@@ -1042,9 +1042,9 @@ build-static-retroarch-ngc:
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.ngc -j$NUMPROC EXTERNAL_LIBOGC=1 GX_PTHREAD_LEGACY=0 ||:"
-    - "mkdir .retroarch-precompiled"
-    - "cp -r ./* .retroarch-precompiled/"
-    - "mv .retroarch-precompiled/ retroarch-precompiled/"
+    - "mkdir .retroarch-classic-precompiled"
+    - "cp -r ./* .retroarch-classic-precompiled/"
+    - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
 build-static-retroarch-dummy-ngc:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-devkitpro:latest
@@ -1071,7 +1071,7 @@ build-static-retroarch-emscripten:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
     paths:
-    - retroarch-precompiled/
+    - retroarch-classic-precompiled/
     expire_in: 10 min
   dependencies: []
   needs:
@@ -1080,9 +1080,9 @@ build-static-retroarch-emscripten:
   script:
     # Allow failure since we don't have a core
     - "emmake make -f Makefile.emscripten -j$NUMPROC ||:"
-    - "mkdir .retroarch-precompiled"
-    - "cp -r ./* .retroarch-precompiled/"
-    - "mv .retroarch-precompiled/ retroarch-precompiled/"
+    - "mkdir .retroarch-classic-precompiled"
+    - "cp -r ./* .retroarch-classic-precompiled/"
+    - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
 build-static-retroarch-dummy-emscripten:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-amd64-ubuntu:latest
@@ -1109,10 +1109,10 @@ build-static-retroarch-dummy-emscripten:
     - "cp -f media/invader_dark.png ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/media"
     - "cp -f media/invader_light.png ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/media"
     - "cp -f media/libretro-logo.png ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/media"
-    - "cp -f media/retroarch-16x16.ico ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/media"
-    - "cp -f media/retroarch-16x16.png ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/media"
-    - "cp -f media/retroarch-96x96.png ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/media"
-    - "cp -f media/retroarch.ico ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/media"
+    - "cp -f media/retroarch-classic-16x16.ico ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/media"
+    - "cp -f media/retroarch-classic-16x16.png ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/media"
+    - "cp -f media/retroarch-classic-96x96.png ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/media"
+    - "cp -f media/retroarch-classic.ico ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/media"
 
 trigger_static-cores:
   stage: trigger-static-cores

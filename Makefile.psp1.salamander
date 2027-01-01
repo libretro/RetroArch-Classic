@@ -1,9 +1,12 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 BUILD_PRX         = 0
 PSP_LARGE_MEMORY  = 1
 HAVE_KERNEL_PRX   = 1
 DEBUG             = 0
 
-TARGET = retroarchpsp_salamander
+TARGET = $(CLASSIC_LOWER)psp_salamander
 
 ifeq ($(DEBUG), 1)
    OPTIMIZE_LV	:= -O0 -g

@@ -355,7 +355,7 @@ function loadCore(core, args) {
    var coreTitle = $('#core-selector a[data-core="' + core + '"]').addClass('active').text();
    $('#dropdownMenu1').text(coreTitle);
 
-   ModuleBase.arguments = args || ["-v", "--menu", "-c", "/home/web_user/retroarch/userdata/retroarch.cfg"];
+   ModuleBase.arguments = args || ["-v", "--menu", "-c", "/home/web_user/retroarch/userdata/retroarch-classic.cfg"];
    ModuleBase.preRun = [modulePreRun];
    ModuleBase.canvas = canvas;
    ModuleBase.corePath = "/home/web_user/retroarch/cores/" + core + "_libretro.core";
@@ -393,5 +393,5 @@ function relaunch(core, content) {
    currentCore = core.slice(0, -14).split("/").slice(-1)[0];
 
    localStorage.setItem("core", currentCore);
-   loadCore(currentCore, ["-v", content, "-c", "/home/web_user/retroarch/userdata/retroarch.cfg"]);
+   loadCore(currentCore, ["-v", content, "-c", "/home/web_user/retroarch/userdata/retroarch-classic.cfg"]);
 }

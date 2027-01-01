@@ -1,3 +1,6 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 #########################
 ## Toolchain variables ##
 #########################
@@ -36,7 +39,7 @@ GCW0_LIB_DIR         ?= $(TOOLCHAIN_DIR)/usr/mipsel-buildroot-linux-uclibc/sysro
 #########################
 #########################
 
-PACKAGE_NAME = retroarch
+PACKAGE_NAME = $(CLASSIC_LOWER)
 RETROFW = 1
 
 DEBUG ?= 0
@@ -115,8 +118,8 @@ HAVE_CORE_INFO_CACHE = 1
 HAVE_OSS =1
 
 OS = Linux
-TARGET = retroarch
-OPK_NAME = retroarch_retrofw.opk
+TARGET = $(CLASSIC_LOWER)
+OPK_NAME = $(CLASSIC_LOWER)_retrofw.opk
 
 OBJ :=
 LINK := $(CXX)
@@ -174,11 +177,11 @@ define DESKTOP_ENTRY
 [Desktop Entry]
 Name=RetroArch
 Comment=Frontend for emulators, game engines
-Exec=retroarch
+Exec=retroarch-classic
 Terminal=false
 Type=Application
 StartupNotify=true
-Icon=retroarch
+Icon=retroarch-classic
 Categories=emulators;
 X-OD-NeedsDownscaling=true
 endef
@@ -246,14 +249,14 @@ clean:
 opk: $(TARGET)
 	echo "$$DESKTOP_ENTRY" > default.retrofw.desktop
 	rm -f $(OPK_NAME)
-	cp media/ico_src/icon32.png retroarch.png
-	chmod +x retroarch
-	chmod 777 retroarch
+	cp media/ico_src/icon32.png $(CLASSIC_LOWER).png
+	chmod +x $(CLASSIC_LOWER)
+	chmod 777 $(CLASSIC_LOWER)
 ifeq ($(STRIP_BIN),1)
-	$(STRIP) --strip-unneeded retroarch
+	$(STRIP) --strip-unneeded $(CLASSIC_LOWER)
 endif
-	$(GCW0_MK_SQUASH_FS) retroarch default.retrofw.desktop retroarch.png $(OPK_NAME) -all-root -no-xattrs -noappend -no-exports
-	rm -f default.retrofw.desktop retroarch.png
+	$(GCW0_MK_SQUASH_FS) $(CLASSIC_LOWER) default.retrofw.desktop $(CLASSIC_LOWER).png $(OPK_NAME) -all-root -no-xattrs -noappend -no-exports
+	rm -f default.retrofw.desktop $(CLASSIC_LOWER).png
 
 .PHONY: all clean opk
 

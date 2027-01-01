@@ -1,4 +1,7 @@
-TARGET := retroarch_wiiu
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
+TARGET := $(CLASSIC_LOWER)_wiiu
 
 BUILD_HBL_ELF              = 1
 BUILD_RPX                  = 1

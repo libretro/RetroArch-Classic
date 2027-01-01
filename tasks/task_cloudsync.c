@@ -255,7 +255,7 @@ static void task_cloud_sync_read_local_manifest(task_cloud_sync_state_t *sync_st
    sync_state->phase = CLOUD_SYNC_PHASE_BUILD_CURRENT_MANIFEST;
 }
 
-/* takes the filename in manifest format, e.g. "config/retroarch.cfg" */
+/* takes the filename in manifest format, e.g. "config/retroarch-classic.cfg" */
 static bool task_cloud_sync_should_ignore_file(const char *filename)
 {
    if (string_starts_with(filename, "config/"))

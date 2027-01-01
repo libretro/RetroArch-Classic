@@ -25,8 +25,8 @@
 /.project
 /.externalToolBuilders/
 /retroarch
-/retroarch.cfg
-/retroarch.exe
+/retroarch-classic.cfg
+/retroarch-classic.exe
 /retroarch_debug.exe
 /config.h
 /config.mk
@@ -179,7 +179,7 @@ obj-unix/
 *.lastbuildstate
 *.FileListAbsolute.txt
 *.res
-retroarch.cfg
+retroarch-classic.cfg
 Makefile.local
 pkg/msvc/**/ARM
 pkg/msvc/**/ARM64

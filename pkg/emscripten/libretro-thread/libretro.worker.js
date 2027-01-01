@@ -14,7 +14,7 @@ const bundlePath = ["assets/frontend/bundle.zip.aa",
 // ["assets/frontend/bundle-minimal.zip"]
 const removeLeadingZipDirs = 1;
 
-// list of directories to migrate. previously these were mounted in the "userdata" directory. retroarch.cfg is ignored intentionally.
+// list of directories to migrate. previously these were mounted in the "userdata" directory. retroarch-classic.cfg is ignored intentionally.
 const dirsToMigrate = ["cheats", "config", "content", "logs", "playlists", "saves", "screenshots", "states", "system", "thumbnails"];
 
 /* no return functions that run on the browser thread */

@@ -1,7 +1,10 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 HAVE_STATIC_DUMMY ?= 0
 ifeq ($(TARGET),)
 ifeq ($(LIBRETRO),)
-TARGET := retroarch.js
+TARGET := $(CLASSIC_LOWER).js
 LIBRETRO = dummy
 else
 TARGET := $(LIBRETRO)_libretro.js

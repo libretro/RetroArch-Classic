@@ -1,3 +1,6 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 include version.all
 
 DEBUG    = 0
@@ -5,7 +8,7 @@ DEBUG    = 0
 CC       = $(PNDSDK)/bin/arm-none-linux-gnueabi-gcc
 LD       = $(PNDSDK)/bin/arm-none-linux-gnueabi-gcc -o
 
-TARGET  := retroarch-pandora
+TARGET  := $(CLASSIC_LOWER)-pandora
 
 LDDIRS   = -L. -L$(PNDSDK)/usr/lib
 INCDIRS  = -I. -I$(PNDSDK)/usr/include

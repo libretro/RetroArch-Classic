@@ -1,4 +1,4 @@
-# Contributing to RetroArch
+# Contributing to RetroArch Classic
 
 If you are a developer who wishes to contribute to the development of _RetroArch_; or if you have
 found a bug and wish to submit a minor patch and/or bug report, please read this document.
@@ -23,7 +23,7 @@ Bug reports for _RetroArch_ may fall into a few categories:
  * The [documentation set](https://docs.libretro.com/)
 
 When submitting a bug report, ensure that the report is submitted to the correct repository.
- * For _RetroArch_ itself, submit an issue to the [RetroArch](https://github.com/libretro/RetroArch)
+ * For _RetroArch_ itself, submit an issue to the [RetroArch](https://github.com/libretro/RetroArch-Classic)
    repository. Please read and fill the issue template.
  * For other cores, please use the search function within the [libretro Organization](https://github.com/libretro)
    on GitHub. Issues that are specific to a core and not _RetroArch_ are likely to be closed
@@ -54,7 +54,7 @@ and `make` accordingly. If using an IDE, please paste any of the errors and log 
 ## Submitting Pull Requests
 
 Any and all contributions should be submitted through Pull Requests on
-[GitHub](https://github.com/libretro/RetroArch/pulls). The process requires that you fork the
+[GitHub](https://github.com/libretro/RetroArch-Classic/pulls). The process requires that you fork the
 repository, make the appropriate changes, and then open a pull request on _GitHub_. If your
 pull request is for a proof-of-concept then please indicate as such.
 

@@ -1,4 +1,7 @@
-TARGET := retroarch_3ds
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
+TARGET := $(CLASSIC_LOWER)_3ds
 LIBRETRO =
 
 DEBUG                   = 0

@@ -1,5 +1,8 @@
-TARGET := retroarch_ps2
-TARGET_RELEASE = retroarchps2.elf
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
+TARGET := $(CLASSIC_LOWER)_ps2
+TARGET_RELEASE = $(CLASSIC_LOWER)ps2.elf
 
 BUILD_FOR_PCSX2    = 0
 DEBUG              = 0

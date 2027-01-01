@@ -1,3 +1,6 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 include version.all
 
 #---------------------------------------------------------------------------------
@@ -11,7 +14,7 @@ endif
 TOPDIR ?= $(CURDIR)
 include $(DEVKITPRO)/libnx/switch_rules
 
-TARGET := retroarch_switch
+TARGET := $(CLASSIC_LOWER)_switch
 
 DEBUG                  ?= 0
 WHOLE_ARCHIVE_LINK      = 0
@@ -122,7 +125,7 @@ EXEFS_SRC := exefs_src
 APP_TITLE := RetroArch
 APP_VERSION := $(RARCH_VERSION)
 APP_AUTHOR := libretro Team
-APP_ICON := pkg/libnx/retroarch.jpg
+APP_ICON := pkg/libnx/$(CLASSIC_LOWER).jpg
 
 #---------------------------------------------------------------------------------
 # options for code generation

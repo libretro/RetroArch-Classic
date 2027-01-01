@@ -1,3 +1,6 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 BUILD_FOR_PCSX2   = 0
 DEBUG             = 0
 SCREEN_DEBUG      = 0

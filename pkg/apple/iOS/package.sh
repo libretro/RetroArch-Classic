@@ -21,7 +21,7 @@ read_link()
 
 SCRIPT=$(read_link "$0")
 echo "Script: $SCRIPT"
-APP_BUNDLE_NAME=RetroArch.app
+APP_BUNDLE_NAME=RetroArch-Classic.app
 BASE_DIR=$(dirname "$SCRIPT")
 RETROARCH_DIR=${BASE_DIR}/../../..
 IOSDIR=${BASE_DIR}/iOS
@@ -62,8 +62,8 @@ if [ -d "${APP_BUNDLE_DIR_MEDIA}" ]; then
    cp -v ${APP_BUNDLE_DIR_APPICONSET}/Icon-72-2.png ${APP_BUNDLE_DIR}/Icon-72@2x.png
    cp -v ${APP_BUNDLE_DIR_APPICONSET}/Icon-76-1.png ${APP_BUNDLE_DIR}/Icon-76.png
    cp -v ${APP_BUNDLE_DIR_APPICONSET}/Icon-76-2.png ${APP_BUNDLE_DIR}/Icon-76@2x.png
-   
-   
+
+
    cp -v ${APP_BUNDLE_DIR_LAUNCHIMAGE}/portrait-320x480.png ${APP_BUNDLE_DIR}/Default.png
    cp -v ${APP_BUNDLE_DIR_LAUNCHIMAGE}/portrait-640x960.png ${APP_BUNDLE_DIR}/Default@2x.png
    cp -v ${APP_BUNDLE_DIR_LAUNCHIMAGE}/portrait-640x1136.png ${APP_BUNDLE_DIR}/Default-568h@2x.png

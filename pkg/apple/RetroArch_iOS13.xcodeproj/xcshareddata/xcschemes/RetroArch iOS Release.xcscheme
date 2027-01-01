@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "9204BE091D319EF300BD49DB"
-               BuildableName = "RetroArch.app"
+               BuildableName = "RetroArch-Classic.app"
                BlueprintName = "RetroArchiOS"
                ReferencedContainer = "container:RetroArch_iOS13.xcodeproj">
             </BuildableReference>
@@ -31,7 +31,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "9204BE091D319EF300BD49DB"
-            BuildableName = "RetroArch.app"
+            BuildableName = "RetroArch-Classic.app"
             BlueprintName = "RetroArchiOS"
             ReferencedContainer = "container:RetroArch_iOS13.xcodeproj">
          </BuildableReference>
@@ -62,7 +62,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "9204BE091D319EF300BD49DB"
-            BuildableName = "RetroArch.app"
+            BuildableName = "RetroArch-Classic.app"
             BlueprintName = "RetroArchiOS"
             ReferencedContainer = "container:RetroArch_iOS13.xcodeproj">
          </BuildableReference>
@@ -85,7 +85,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "9204BE091D319EF300BD49DB"
-            BuildableName = "RetroArch.app"
+            BuildableName = "RetroArch-Classic.app"
             BlueprintName = "RetroArchiOS"
             ReferencedContainer = "container:RetroArch_iOS13.xcodeproj">
          </BuildableReference>

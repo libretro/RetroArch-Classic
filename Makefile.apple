@@ -1,5 +1,8 @@
 include Makefile.common
 
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 # Qt MOC generation, required for QObject-derived classes
 ifneq ($(MOC_HEADERS),)
 	# prefix moc_ to base filename of paths and change extension from h to cpp, so a/b/foo.h becomes a/b/moc_foo.cpp

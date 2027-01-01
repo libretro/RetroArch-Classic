@@ -1,3 +1,6 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 ROOT_DIR          := .
 DEPS_DIR          := $(ROOT_DIR)/deps
 LIBRETRO_COMM_DIR := $(ROOT_DIR)/libretro-common
@@ -194,11 +197,11 @@ ifeq ($(HAVE_UNIX), 1)
 	endif
 endif
 
-ifeq ($(TARGET), retroarch_3ds)
+ifeq ($(TARGET), $(CLASSIC_LOWER)_3ds)
    OBJ += frontend/drivers/platform_ctr.o
 endif
 
-ifeq ($(TARGET), retroarch_ps2)
+ifeq ($(TARGET), $(CLASSIC_LOWER)_ps2)
    OBJ += frontend/drivers/platform_ps2.o
 endif
 
@@ -237,7 +240,7 @@ ifeq ($(HAVE_DR_MP3), 1)
 endif
 
 OBJ += frontend/frontend_driver.o \
-       retroarch.o \
+       $(CLASSIC_LOWER).o \
        runloop.o \
        ui/ui_companion_driver.o \
        camera/camera_driver.o \
@@ -858,7 +861,7 @@ else ifeq ($(HAVE_OSS_BSD), 1)
    OBJ += audio/drivers/oss.o
 endif
 
-ifeq ($(TARGET), retroarch_3ds)
+ifeq ($(TARGET), $(CLASSIC_LOWER)_3ds)
    OBJ += audio/drivers/ctr_csnd_audio.o \
           audio/drivers/ctr_dsp_audio.o
 ifeq ($(HAVE_THREADS), 1)
@@ -1199,33 +1202,33 @@ ifeq ($(HAVE_VITA2D), 1)
    INCLUDE_DIRS += -I$(DEPS_DIR)/libvita2d/include
 endif
 
-ifeq ($(TARGET), retroarch_3ds)
+ifeq ($(TARGET), $(CLASSIC_LOWER)_3ds)
    OBJ += gfx/drivers/ctr_gfx.o \
           input/drivers/ctr_input.o \
           input/drivers_joypad/ctr_joypad.o
 endif
 
-ifeq ($(TARGET), retroarch_ps2)
+ifeq ($(TARGET), $(CLASSIC_LOWER)_ps2)
    OBJ += gfx/drivers/ps2_gfx.o \
           input/drivers/ps2_input.o \
           input/drivers_joypad/ps2_joypad.o \
           audio/drivers/ps2_audio.o
 endif
 
-ifeq ($(TARGET), retroarch_orbis)
+ifeq ($(TARGET), $(CLASSIC_LOWER)_orbis)
    OBJ +=  input/drivers/ps4_input.o \
 			  input/drivers_joypad/ps4_joypad.o \
 			  audio/drivers/psp_audio.o
 endif
 
-ifeq ($(TARGET), retroarch_vita)
+ifeq ($(TARGET), $(CLASSIC_LOWER)_vita)
    OBJ +=  input/drivers/psp_input.o \
 			  input/drivers_joypad/psp_joypad.o \
 			  audio/drivers/psp_audio.o \
 			  frontend/drivers/platform_psp.o
 endif
 
-ifeq ($(TARGET), retroarch_wiiu)
+ifeq ($(TARGET), $(CLASSIC_LOWER)_wiiu)
    OBJ +=  gfx/drivers/gx2_gfx.o \
 	   input/drivers/wiiu_input.o \
 	   input/drivers_joypad/wiiu_joypad.o \
@@ -1243,7 +1246,7 @@ ifeq ($(TARGET), retroarch_wiiu)
       endif
 endif
 
-ifeq ($(TARGET), retroarch_switch)
+ifeq ($(TARGET), $(CLASSIC_LOWER)_switch)
    ifeq ($(HAVE_LIBNX), 1)
       OBJ += gfx/drivers/switch_nx_gfx.o \
              audio/drivers/switch_libnx_audren_audio.o \
@@ -1259,7 +1262,7 @@ ifeq ($(TARGET), retroarch_switch)
           frontend/drivers/platform_switch.o
 endif
 
-ifeq ($(TARGET), retroarch_orbis)
+ifeq ($(TARGET), $(CLASSIC_LOWER)_orbis)
    OBJ += gfx/drivers_context/orbis_ctx.o \
           frontend/drivers/platform_orbis.o
 endif
@@ -1995,7 +1998,7 @@ endif
 ifeq ($(HAVE_BUILTINFLAC),1)
    HAVE_FLAC = 1
    DEFINES += -DHAVE_FLAC -DHAVE_DR_FLAC  -DHAVE_STDINT_H -DHAVE_LROUND -DFLAC__HAS_OGG=0 \
-              -DFLAC_PACKAGE_VERSION="\"retroarch\""
+              -DFLAC_PACKAGE_VERSION="\"$(CLASSIC_LOWER)\""
    INCLUDE_DIRS += -I$(DEPS_DIR) -I$(DEPS_DIR)/libFLAC/include
    FLACOBJ = $(DEPS_DIR)/libFLAC/bitmath.o \
              $(DEPS_DIR)/libFLAC/bitreader.o \

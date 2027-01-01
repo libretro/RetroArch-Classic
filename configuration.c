@@ -3639,7 +3639,7 @@ config_file_t *open_default_config_file(void)
       conf = config_file_new_from_path_to_string(conf_path);
    }
 
-   /* Fallback to $HOME/.retroarch.cfg. */
+   /* Fallback to $HOME/.retroarch-classic.cfg. */
    if (!conf && getenv("HOME"))
    {
       fill_pathname_join_special(conf_path, getenv("HOME"),
@@ -3660,7 +3660,7 @@ config_file_t *open_default_config_file(void)
       {
          char skeleton_conf[PATH_MAX_LENGTH];
          bool saved          = false;
-         /* Build a retroarch.cfg path from the
+         /* Build a retroarch-classic.cfg path from the
           * global config directory (/etc). */
          fill_pathname_join_special(skeleton_conf, GLOBAL_CONFIG_DIR,
             FILE_PATH_MAIN_CONFIG, sizeof(skeleton_conf));
@@ -3987,7 +3987,7 @@ static bool config_load_file(global_t *global,
        * low values to what they were
        * intended to be based on the default value in config.def.h
        * If the value is less than 10000 then multiple by 1MB because if
-       * the retroarch.cfg
+       * the retroarch-classic.cfg
        * file contains rewind_buffer_size = "100",
        * then that ultimately gets interpreted as
        * 100MB, so ensure the internal values represent that.*/

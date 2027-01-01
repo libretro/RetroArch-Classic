@@ -142,7 +142,7 @@ static void frontend_xdk_get_environment_settings(int *argc, char *argv[],
    strlcpy(g_defaults.dirs[DEFAULT_DIR_CORE],
          "game:", sizeof(g_defaults.dirs[DEFAULT_DIR_CORE]));
    strlcpy(g_defaults.path_config,
-         "game:\\retroarch.cfg", sizeof(g_defaults.path_config));
+         "game:\\retroarch-classic.cfg", sizeof(g_defaults.path_config));
    strlcpy(g_defaults.dirs[DEFAULT_DIR_SCREENSHOT],
          "game:", sizeof(g_defaults.dirs[DEFAULT_DIR_SCREENSHOT]));
    strlcpy(g_defaults.dirs[DEFAULT_DIR_SAVESTATE],

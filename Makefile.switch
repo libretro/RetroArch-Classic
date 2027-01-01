@@ -1,4 +1,7 @@
-TARGET := retroarch_switch
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
+TARGET := $(CLASSIC_LOWER)_switch
 
 DEBUG                  ?= 0
 GRIFFIN_BUILD           = 0

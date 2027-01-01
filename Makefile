@@ -15,10 +15,13 @@ include config.mk
 # (It'd be better to put this comment in that file, but .gitignore doesn't work on files that exist in the repo.)
 -include Makefile.local
 
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 ifeq ($(HAVE_ANGLE), 1)
-TARGET = retroarch_angle
+TARGET = $(CLASSIC_LOWER)_angle
 else
-TARGET = retroarch
+TARGET = $(CLASSIC_LOWER)
 endif
 
 OBJ :=
@@ -264,23 +267,23 @@ install: $(TARGET)
 	mkdir -p $(DESTDIR)$(MAN_DIR)/man6 2>/dev/null || /bin/true
 	mkdir -p $(DESTDIR)$(DATA_DIR)/pixmaps 2>/dev/null || /bin/true
 	cp $(TARGET) $(DESTDIR)$(BIN_DIR)
-	cp tools/cg2glsl.py $(DESTDIR)$(BIN_DIR)/retroarch-cg2glsl
-	cp retroarch.cfg $(DESTDIR)$(GLOBAL_CONFIG_DIR)
-	cp com.libretro.RetroArch.metainfo.xml $(DESTDIR)$(DATA_DIR)/metainfo
-	cp com.libretro.RetroArch.desktop $(DESTDIR)$(DATA_DIR)/applications
-	cp docs/retroarch.6 $(DESTDIR)$(MAN_DIR)/man6
-	cp docs/retroarch-cg2glsl.6 $(DESTDIR)$(MAN_DIR)/man6
-	cp media/com.libretro.RetroArch.svg $(DESTDIR)$(DATA_DIR)/pixmaps
+	cp tools/cg2glsl.py $(DESTDIR)$(BIN_DIR)/$(CLASSIC_LOWER)-cg2glsl
+	cp $(CLASSIC_CONFIG) $(DESTDIR)$(GLOBAL_CONFIG_DIR)
+	cp $(CLASSIC_RFQDN).metainfo.xml $(DESTDIR)$(DATA_DIR)/metainfo
+	cp $(CLASSIC_RFQDN).desktop $(DESTDIR)$(DATA_DIR)/applications
+	cp docs/$(CLASSIC_LOWER).6 $(DESTDIR)$(MAN_DIR)/man6
+	cp docs/$(CLASSIC_LOWER)-cg2glsl.6 $(DESTDIR)$(MAN_DIR)/man6
+	cp media/$(CLASSIC_RFQDN).svg $(DESTDIR)$(DATA_DIR)/pixmaps
 	cp COPYING $(DESTDIR)$(DOC_DIR)
 	cp README.md $(DESTDIR)$(DOC_DIR)
 	chmod 755 $(DESTDIR)$(BIN_DIR)/$(TARGET)
-	chmod 755 $(DESTDIR)$(BIN_DIR)/retroarch-cg2glsl
-	chmod 644 $(DESTDIR)$(GLOBAL_CONFIG_DIR)/retroarch.cfg
-	chmod 644 $(DESTDIR)$(DATA_DIR)/applications/com.libretro.RetroArch.desktop
-	chmod 644 $(DESTDIR)$(DATA_DIR)/metainfo/com.libretro.RetroArch.metainfo.xml
-	chmod 644 $(DESTDIR)$(MAN_DIR)/man6/retroarch.6
-	chmod 644 $(DESTDIR)$(MAN_DIR)/man6/retroarch-cg2glsl.6
-	chmod 644 $(DESTDIR)$(DATA_DIR)/pixmaps/com.libretro.RetroArch.svg
+	chmod 755 $(DESTDIR)$(BIN_DIR)/$(CLASSIC_LOWER)-cg2glsl
+	chmod 644 $(DESTDIR)$(GLOBAL_CONFIG_DIR)/$(CLASSIC_CONFIG)
+	chmod 644 $(DESTDIR)$(DATA_DIR)/applications/$(CLASSIC_RFQDN).desktop
+	chmod 644 $(DESTDIR)$(DATA_DIR)/metainfo/$(CLASSIC_RFQDN).metainfo.xml
+	chmod 644 $(DESTDIR)$(MAN_DIR)/man6/$(CLASSIC_LOWER).6
+	chmod 644 $(DESTDIR)$(MAN_DIR)/man6/$(CLASSIC_LOWER)-cg2glsl.6
+	chmod 644 $(DESTDIR)$(DATA_DIR)/pixmaps/$(CLASSIC_RFQDN).svg
 	@if test -d media/assets && test $(HAVE_ASSETS); then \
 		echo "Installing media assets..."; \
 		mkdir -p $(DESTDIR)$(ASSETS_DIR)/assets; \
@@ -299,16 +302,16 @@ install: $(TARGET)
 
 uninstall:
 	rm -f $(DESTDIR)$(BIN_DIR)/$(TARGET)
-	rm -f $(DESTDIR)$(BIN_DIR)/retroarch-cg2glsl
-	rm -f $(DESTDIR)$(GLOBAL_CONFIG_DIR)/retroarch.cfg
-	rm -f $(DESTDIR)$(DATA_DIR)/applications/com.libretro.RetroArch.desktop
-	rm -f $(DESTDIR)$(DATA_DIR)/metainfo/com.libretro.RetroArch.metainfo.xml
-	rm -f $(DESTDIR)$(DATA_DIR)/pixmaps/com.libretro.RetroArch.svg
+	rm -f $(DESTDIR)$(BIN_DIR)/$(CLASSIC_LOWER)-cg2glsl
+	rm -f $(DESTDIR)$(GLOBAL_CONFIG_DIR)/$(CLASSIC_CONFIG)
+	rm -f $(DESTDIR)$(DATA_DIR)/applications/$(CLASSIC_RFQDN).desktop
+	rm -f $(DESTDIR)$(DATA_DIR)/metainfo/$(CLASSIC_RFQDN).metainfo.xml
+	rm -f $(DESTDIR)$(DATA_DIR)/pixmaps/$(CLASSIC_RFQDN).svg
 	rm -f $(DESTDIR)$(DOC_DIR)/COPYING
 	rm -f $(DESTDIR)$(DOC_DIR)/COPYING.assets
 	rm -f $(DESTDIR)$(DOC_DIR)/README.md
-	rm -f $(DESTDIR)$(MAN_DIR)/man6/retroarch.6
-	rm -f $(DESTDIR)$(MAN_DIR)/man6/retroarch-cg2glsl.6
+	rm -f $(DESTDIR)$(MAN_DIR)/man6/$(CLASSIC_LOWER).6
+	rm -f $(DESTDIR)$(MAN_DIR)/man6/$(CLASSIC_LOWER)-cg2glsl.6
 	rm -rf $(DESTDIR)$(ASSETS_DIR)
 
 clean:

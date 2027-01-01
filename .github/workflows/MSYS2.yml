@@ -66,8 +66,8 @@ jobs:
         run: |
           echo "Collecting DLLs and binaries"
           mkdir -p dist
-          cp retroarch.exe dist/
-          ldd retroarch.exe|grep $MINGW_PREFIX |awk '{print $3}'|xargs -I {} cp {} dist/
+          cp retroarch-classic.exe dist/
+          ldd retroarch-classic.exe|grep $MINGW_PREFIX |awk '{print $3}'|xargs -I {} cp {} dist/
 
       - name: Archive build artifacts
         if: success()

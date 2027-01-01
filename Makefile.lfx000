@@ -1,3 +1,6 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 #########################
 ## Toolchain variables ##
 #########################
@@ -35,7 +38,7 @@ GCW0_LIB_DIR         ?= $(TOOLCHAIN_DIR)/usr/arm-buildroot-linux-gnueabi/sysroot
 #########################
 #########################
 
-PACKAGE_NAME = retroarch
+PACKAGE_NAME = $(CLASSIC_LOWER)
 
 DEBUG ?= 0
 
@@ -113,7 +116,7 @@ HAVE_CORE_INFO_CACHE = 1
 HAVE_NEAREST_RESAMPLER = 1
 
 OS = Linux
-TARGET = retroarch
+TARGET = $(CLASSIC_LOWER)
 
 OBJ :=
 LINK := $(CXX)
@@ -211,22 +214,22 @@ install: $(TARGET)
 	mkdir -p $(DESTDIR)$(MAN_DIR)/man6 2>/dev/null || /bin/true
 	mkdir -p $(DESTDIR)$(DATA_DIR)/pixmaps 2>/dev/null || /bin/true
 	cp $(TARGET) $(DESTDIR)$(BIN_DIR)
-	cp tools/cg2glsl.py $(DESTDIR)$(BIN_DIR)/retroarch-cg2glsl
-	cp retroarch.cfg $(DESTDIR)$(GLOBAL_CONFIG_DIR)
+	cp tools/cg2glsl.py $(DESTDIR)$(BIN_DIR)/$(CLASSIC_LOWER)-cg2glsl
+	cp $(CLASSIC_LOWER).cfg $(DESTDIR)$(GLOBAL_CONFIG_DIR)
 	cp com.libretro.RetroArch.metainfo.xml $(DESTDIR)$(DATA_DIR)/metainfo
 	cp com.libretro.RetroArch.desktop $(DESTDIR)$(DATA_DIR)/applications
-	cp docs/retroarch.6 $(DESTDIR)$(MAN_DIR)/man6
-	cp docs/retroarch-cg2glsl.6 $(DESTDIR)$(MAN_DIR)/man6
+	cp docs/$(CLASSIC_LOWER).6 $(DESTDIR)$(MAN_DIR)/man6
+	cp docs/$(CLASSIC_LOWER)-cg2glsl.6 $(DESTDIR)$(MAN_DIR)/man6
 	cp media/com.libretro.RetroArch.svg $(DESTDIR)$(DATA_DIR)/pixmaps
 	cp COPYING $(DESTDIR)$(DOC_DIR)
 	cp README.md $(DESTDIR)$(DOC_DIR)
 	chmod 755 $(DESTDIR)$(BIN_DIR)/$(TARGET)
-	chmod 755 $(DESTDIR)$(BIN_DIR)/retroarch-cg2glsl
-	chmod 644 $(DESTDIR)$(GLOBAL_CONFIG_DIR)/retroarch.cfg
+	chmod 755 $(DESTDIR)$(BIN_DIR)/$(CLASSIC_LOWER)-cg2glsl
+	chmod 644 $(DESTDIR)$(GLOBAL_CONFIG_DIR)/$(CLASSIC_LOWER).cfg
 	chmod 644 $(DESTDIR)$(DATA_DIR)/applications/com.libretro.RetroArch.desktop
 	chmod 644 $(DESTDIR)$(DATA_DIR)/metainfo/com.libretro.RetroArch.metainfo.xml
-	chmod 644 $(DESTDIR)$(MAN_DIR)/man6/retroarch.6
-	chmod 644 $(DESTDIR)$(MAN_DIR)/man6/retroarch-cg2glsl.6
+	chmod 644 $(DESTDIR)$(MAN_DIR)/man6/$(CLASSIC_LOWER).6
+	chmod 644 $(DESTDIR)$(MAN_DIR)/man6/$(CLASSIC_LOWER)-cg2glsl.6
 	chmod 644 $(DESTDIR)$(DATA_DIR)/pixmaps/com.libretro.RetroArch.svg
 	@if test -d media/assets && test $(HAVE_ASSETS); then \
 		echo "Installing media assets..."; \

@@ -1,8 +1,11 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 HAVE_FILE_LOGGER  = 0
 DEBUG             = 0
 
-TARGET = retroarchvita_salamander
-TITLE_ID = RETROVITA
+TARGET = $(CLASSIC_LOWER)vita_salamander
+TITLE_ID = RETROARCHCLASSICVITA
 
 ifeq ($(DEBUG), 1)
    OPTIMIZE_LV	:= -O0 -g

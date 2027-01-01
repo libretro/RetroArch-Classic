@@ -1396,7 +1396,7 @@ MainWindow::MainWindow(QWidget *parent) :
 
    /* ViewOptionsDialog needs m_settings set before it's constructed */
    m_settings            = new QSettings(configDir
-         + QStringLiteral("/retroarch_qt.cfg"), QSettings::IniFormat, this);
+         + QStringLiteral("/retroarch-classic_qt.cfg"), QSettings::IniFormat, this);
    m_viewOptionsDialog   = new ViewOptionsDialog(this, 0);
    m_playlistEntryDialog = new PlaylistEntryDialog(this, 0);
 

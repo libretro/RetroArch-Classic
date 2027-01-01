@@ -1,3 +1,6 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 BUILD_PRX              ?= 0
 PSP_LARGE_MEMORY       ?= 1
 DEBUG                  ?= 0
@@ -7,7 +10,7 @@ BIG_STACK              ?= 0
 LOAD_WITHOUT_CORE_INFO ?= 0
 HAVE_STATIC_DUMMY      ?= 0
 HAVE_XDELTA            ?= 1
-TARGET = retroarchpsp
+TARGET = $(CLASSIC_LOWER)psp
 
 ifeq ($(DEBUG), 1)
    OPTIMIZE_LV	:= -O0 -g
@@ -84,12 +87,12 @@ include $(PSPSDK)/lib/build.mak
 pspsh-debug:
 	pspsh -e reset
 	read -p "Start debugger in VSCode and press any key to continue... \n" -n1 -s
-	pspsh -e debug ./retroarchpsp.prx
+	pspsh -e debug ./$(CLASSIC_LOWER)psp.prx
 	pspsh
 
 pspsh-run:
 	pspsh -e reset
-	pspsh -e ./retroarchpsp.prx
+	pspsh -e ./$(CLASSIC_LOWER)psp.prx
 	pspsh
 
 debug: clean all pspsh-debug

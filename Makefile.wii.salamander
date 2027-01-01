@@ -1,3 +1,6 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 ###
 ##
 # Makefile for RetroArch Wii.
@@ -34,8 +37,8 @@ ifeq ("$(wildcard $(ELF2DOL))","")
    ELF2DOL = $(DEVKITPRO)/tools/bin/elf2dol$(EXE_EXT)
 endif
 
-DOL_TARGET := retroarch-salamander_wii.dol
-ELF_TARGET := retroarch-salamander_wii.elf
+DOL_TARGET := $(CLASSIC_LOWER)-salamander_wii.dol
+ELF_TARGET := $(CLASSIC_LOWER)-salamander_wii.elf
 
 INCLUDE := -I. -Ilibretro-common/include -Ilibretro-common/include/compat/zlib
 ifeq ($(EXTERNAL_LIBOGC), 1)

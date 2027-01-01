@@ -16152,7 +16152,7 @@ MSG_HASH(
 #ifdef HAVE_QT
 MSG_HASH(
    MENU_ENUM_LABEL_VALUE_QT_SCAN_FINISHED,
-   "Сканування завершено.<br><br> \nДля правильного сканування вмісту ви повинні:\n<ul><li> мають уже завантажене сумісне ядро</li> \n<li> оновити «Основні інформаційні файли» через Online Updater</li> \n<li> оновити «Бази даних» через Online Updater</li> \n<li> перезапустіть RetroArch, якщо щойно було зроблено будь-що з вищезазначеного</li></ul> \nЗрештою, вміст має відповідати існуючим базам даних <a href=\"https://docs.libretro.com/guides/roms-playlists-thumbnails/#sources\">тут</a>. Якщо він усе ще не працює, надішліть <a href=\"https://www.github.com/libretro/RetroArch/issues\">звіт про помилку</a>."
+   "Сканування завершено.<br><br> \nДля правильного сканування вмісту ви повинні:\n<ul><li> мають уже завантажене сумісне ядро</li> \n<li> оновити «Основні інформаційні файли» через Online Updater</li> \n<li> оновити «Бази даних» через Online Updater</li> \n<li> перезапустіть RetroArch, якщо щойно було зроблено будь-що з вищезазначеного</li></ul> \nЗрештою, вміст має відповідати існуючим базам даних <a href=\"https://docs.libretro.com/guides/roms-playlists-thumbnails/#sources\">тут</a>. Якщо він усе ще не працює, надішліть <a href=\"https://www.github.com/libretro/RetroArch-Classic/issues\">звіт про помилку</a>."
    )
 #endif
 MSG_HASH(

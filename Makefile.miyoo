@@ -1,3 +1,6 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 #########################
 ## Toolchain variables ##
 #########################
@@ -35,7 +38,7 @@ GCW0_LIB_DIR         ?= $(TOOLCHAIN_DIR)/usr/arm-miyoo-linux-uclibcgnueabi/sysro
 #########################
 #########################
 
-PACKAGE_NAME = retroarch
+PACKAGE_NAME = $(CLASSIC_LOWER)
 
 DEBUG ?= 0
 
@@ -114,7 +117,7 @@ HAVE_CORE_INFO_CACHE = 1
 HAVE_NEAREST_RESAMPLER = 1
 
 OS = Linux
-TARGET = retroarch
+TARGET = $(CLASSIC_LOWER)
 
 OBJ :=
 LINK := $(CXX)

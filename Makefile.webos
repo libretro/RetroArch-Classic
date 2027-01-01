@@ -1,3 +1,6 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 include version.all
 
 ifneq ($(filter $(CROSS_COMPILE),arm-webos-linux-gnueabi- aarch64-webos-linux-gnu-),$(CROSS_COMPILE))
@@ -23,7 +26,7 @@ SDL2_PREBUILT_ARCHIVE ?= https://github.com/webosbrew/SDL-webOS/releases/downloa
 #########################
 #########################
 
-APP_PACKAGE_NAME ?= com.retroarch.webos
+APP_PACKAGE_NAME ?= com.retroarch.classic.webos
 IPK_VERSION := $(shell grep '#define PACKAGE_VERSION' version.all | sed -E 's/.*"([0-9]+\.[0-9]+\.[0-9]+)".*/\1/')
 
 DEBUG ?= 0
@@ -132,7 +135,7 @@ HAVE_UPDATE_CORE_INFO = 1
 HAVE_CORE_INFO_CACHE = 1
 
 OS = Linux
-TARGET = retroarch
+TARGET = $(CLASSIC_LOWER)
 
 OBJ :=
 LINK := $(CC)

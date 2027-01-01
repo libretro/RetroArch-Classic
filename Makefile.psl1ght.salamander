@@ -1,3 +1,6 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 #-------------------------------------------------------------------------------
 # Clear the implicit built in rules
 #-------------------------------------------------------------------------------
@@ -6,7 +9,7 @@
 ifeq ($(strip $(PSL1GHT)),)
 $(error "Please set PSL1GHT in your environment. export PSL1GHT=<path>")
 endif
- 
+
 include $(PSL1GHT)/ppu_rules
 
 include version.all
@@ -21,10 +24,10 @@ PC_DEVELOPMENT_UDP_PORT		= 3490
 CONTENTID		= UP0001-SSNE10001_00-0000000000000001
 APPID                   = SSNE10001
 TITLE                   = Retroarch PSL1GHT
-PACKAGE_BASENAME := retroarch_psl1ght
+PACKAGE_BASENAME := $(CLASSIC_LOWER)_psl1ght
 
-ELF_TARGET := retroarch_psl1ght_salamander.elf
-ELF_TARGET_NONSTRIPPED := retroarch_psl1ght_salamander_nonstripped.elf
+ELF_TARGET := $(CLASSIC_LOWER)_psl1ght_salamander.elf
+ELF_TARGET_NONSTRIPPED := $(CLASSIC_LOWER)_psl1ght_salamander_nonstripped.elf
 EBOOT_PATH		= pkg/psl1ght/pkg/USRDIR/EBOOT.BIN
 
 INCLUDE += -I. -Ideps -Ideps/stb -Ilibretro-common/include/compat/zlib \

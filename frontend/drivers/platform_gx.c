@@ -299,7 +299,7 @@ static void frontend_gx_get_env(int *argc, char *argv[],
       sizeof(g_defaults.dirs[DEFAULT_DIR_CHEATS]));
    /* User paths */
    fill_pathname_join(g_defaults.path_config,
-      g_defaults.dirs[DEFAULT_DIR_CORE], "retroarch.cfg",
+      g_defaults.dirs[DEFAULT_DIR_CORE], "retroarch-classic.cfg",
       sizeof(g_defaults.path_config));
    fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_SYSTEM],
       g_defaults.dirs[DEFAULT_DIR_PORT], "system",

@@ -1,3 +1,6 @@
+# Transition for RetroArch to RetroArch Classic
+include Makefile.retroarch-classic
+
 # Before using this Makefile, be sure to do:
 # $ source /usr/local/angstrom/arm/environment-setup
 # $ setprj retroarch
@@ -5,31 +8,31 @@
 PNDDIR=./pkg/pandora
 BINDIR=$(PNDDIR)/bin
 
-all: $(BINDIR)/retroarch
+all: $(BINDIR)/$(CLASSIC_LOWER)
 	mkdir -p $(PNDDIR)/lib
 	@echo "Put libretro-*.so files in $(PNDDIR)/lib/ before making pnd!"
 
-pnd: retroarch.pnd
+pnd: $(CLASSIC_LOWER).pnd
 
-install: all $(BINDIR)/retroarch-zip $(PNDDIR)/readme.html
+install: all $(BINDIR)/$(CLASSIC_LOWER)-zip $(PNDDIR)/readme.html
 
-retroarch:
+$(CLASSIC_LOWER):
 	./configure --prefix=$PND_BASEDIR/$PRJ --disable-ffmpeg --disable-cg --disable-pulse --disable-jack --enable-opengles
 	make -f Makefile
 
-$(BINDIR)/retroarch: retroarch
+$(BINDIR)/$(CLASSIC_LOWER): $(CLASSIC_LOWER)
 	mkdir -p $(BINDIR)
-	cp retroarch $(BINDIR)/retroarch
+	cp $(CLASSIC_LOWER) $(BINDIR)/$(CLASSIC_LOWER)
 
-$(BINDIR)/retroarch-zip: retroarch-zip
+$(BINDIR)/$(CLASSIC_LOWER)-zip: $(CLASSIC_LOWER)-zip
 	mkdir -p $(BINDIR)
-	cp retroarch-zip $(BINDIR)/retroarch-zip
+	cp $(CLASSIC_LOWER)-zip $(BINDIR)/$(CLASSIC_LOWER)-zip
 
 $(PNDDIR)/readme.html: README.md
 	markdown README.md > $(PNDDIR)/readme.html
 
-retroarch.pnd: install
-	pnd_make -c -p retroarch.pnd -d $(PNDDIR)/ -x $(PNDDIR)/PXML.xml -i $(PNDDIR)/icon.png
+$(CLASSIC_LOWER).pnd: install
+	pnd_make -c -p $(CLASSIC_LOWER).pnd -d $(PNDDIR)/ -x $(PNDDIR)/PXML.xml -i $(PNDDIR)/icon.png
 
 clean:
 	rm -f *.o
@@ -44,6 +47,6 @@ clean:
 	rm -f record/*.o
 	rm -f input/*.o
 	rm -f tools/*.o
-	rm -f $(BINDIR)/retroarch
+	rm -f $(BINDIR)/$(CLASSIC_LOWER)
 	rm -f $(PNDDIR)/readme.html
-	rm -f retroarch
+	rm -f $(CLASSIC_LOWER)
