@@ -394,7 +394,7 @@
 		05A8E23B20A63CF50084ABDA /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		05B5F90D20ED6A03009C521F /* content.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = content.h; path = ../../content.h; sourceTree = "<group>"; };
 		05B5F90F20ED6A03009C521F /* command.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = command.c; path = ../../command.c; sourceTree = "<group>"; };
-		05B5F91120ED6AAE009C521F /* retroarch.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = retroarch.c; path = ../../retroarch.c; sourceTree = "<group>"; };
+		05B5F91120ED6AAE009C521F /* retroarch-classic.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = retroarch-classic.c; path = ../../retroarch-classic.c; sourceTree = "<group>"; };
 		05B5F91220ED6AAF009C521F /* retroarch.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = retroarch.h; path = ../../retroarch.h; sourceTree = "<group>"; };
 		05BF821420ED69D100D95B19 /* config.def.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = config.def.h; path = ../../config.def.h; sourceTree = "<group>"; };
 		05BF821620ED69D100D95B19 /* config.features.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = config.features.h; path = ../../config.features.h; sourceTree = "<group>"; };
@@ -1077,7 +1077,7 @@
 				0548E2B720F977060094A083 /* performance_counters.h */,
 				0548E2B920F977060094A083 /* playlist.c */,
 				0548E2B620F977060094A083 /* playlist.h */,
-				05B5F91120ED6AAE009C521F /* retroarch.c */,
+				05B5F91120ED6AAE009C521F /* retroarch-classic.c */,
 				05B5F91220ED6AAF009C521F /* retroarch.h */,
 			);
 			name = core;

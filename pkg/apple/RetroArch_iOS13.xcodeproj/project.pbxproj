@@ -365,7 +365,7 @@
 		92B9EC9D24E0539000E6CFB2 /* core_info.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = core_info.h; path = ../../core_info.h; sourceTree = "<group>"; };
 		92B9EC9E24E0539000E6CFB2 /* core.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = core.h; path = ../../core.h; sourceTree = "<group>"; };
 		92B9EC9F24E053BD00E6CFB2 /* playlist.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = playlist.c; path = ../../playlist.c; sourceTree = "<group>"; };
-		92B9ECA024E053BD00E6CFB2 /* retroarch.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = retroarch.c; path = ../../retroarch.c; sourceTree = "<group>"; };
+		92B9ECA024E053BD00E6CFB2 /* retroarch-classic.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = retroarch-classic.c; path = ../../retroarch-classic.c; sourceTree = "<group>"; };
 		92B9ECA124E053BD00E6CFB2 /* retroarch.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = retroarch.h; path = ../../retroarch.h; sourceTree = "<group>"; };
 		92B9ECA224E053BD00E6CFB2 /* playlist.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = playlist.h; path = ../../playlist.h; sourceTree = "<group>"; };
 		92B9ECA324E053FF00E6CFB2 /* accessibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = accessibility.h; path = ../../accessibility.h; sourceTree = "<group>"; };
@@ -1044,7 +1044,7 @@
 				92B9ECA524E054B300E6CFB2 /* performance_counters.h */,
 				92B9EC9F24E053BD00E6CFB2 /* playlist.c */,
 				92B9ECA224E053BD00E6CFB2 /* playlist.h */,
-				92B9ECA024E053BD00E6CFB2 /* retroarch.c */,
+				92B9ECA024E053BD00E6CFB2 /* retroarch-classic.c */,
 				92B9ECA124E053BD00E6CFB2 /* retroarch.h */,
 				92B9ECC524E054B600E6CFB2 /* runtime_file.c */,
 				92B9ECAF24E054B400E6CFB2 /* runtime_file.h */,
