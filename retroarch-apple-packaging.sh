@@ -10,7 +10,7 @@ cp retroarch RetroArch-Classic.app/Contents/MacOS
 mv RetroArch-Classic.app/Contents/Info_Metal.plist RetroArch-Classic.app/Contents/Info.plist
 
 sed -i'.bak' 's/\${EXECUTABLE_NAME}/RetroArch/' RetroArch-Classic.app/Contents/Info.plist
-sed -i'.bak' 's/\$(PRODUCT_BUNDLE_IDENTIFIER)/com.libretro.RetroArch/' RetroArch-Classic.app/Contents/Info.plist
+sed -i'.bak' 's/\$(PRODUCT_BUNDLE_IDENTIFIER)/com.libretro.classic/' RetroArch-Classic.app/Contents/Info.plist
 sed -i'.bak' 's/\${PRODUCT_NAME}/RetroArch/' RetroArch-Classic.app/Contents/Info.plist
 sed -i'.bak' 's/\${MACOSX_DEPLOYMENT_TARGET}/10.13/' RetroArch-Classic.app/Contents/Info.plist
 
