@@ -7,7 +7,8 @@ with _RetroArch Classic_, you will get the same interface you
 have had for years now with bug fixes, stability fixes, and security updates.
 
  * Starting from a basis of *v1.22.2* (released _November 19, 2025_), there
-   will be no additional AI-Assisted changes included.
+   will be no additional AI-Assisted changes included. This classic version
+   will remain No-AI.
  * New features will be minimal and non-intrusive, with the first priority
    being bug fixes, stability fixes, and security updates.
  * Features that are not reasonable to support, or would require extensive
