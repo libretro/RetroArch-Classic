@@ -3,10 +3,10 @@ image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-amd64-ubuntu:
 stages:
   - build-prepare
   - build
-  - prepare-for-static-cores
-  - trigger-static-cores
+  - prepare-for-static-classic-cores
+  - trigger-static-classic-cores
 
-build-retroarch-windows-x64:
+build-retroarch-classic-windows-x64:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-mxe-win64-cross:gcc10
   stage: build
   variables:
@@ -50,7 +50,7 @@ build-retroarch-windows-x64:
     - "cp -f nvdaControllerClient64.dll ${MEDIA_PATH}/${CI_PROJECT_NAME}/redist/nvdaControllerClient64.dll"
     - "rm -f ${MEDIA_PATH}/${CI_PROJECT_NAME}/redist/opengl32.dll"
 
-build-retroarch-windows-i686:
+build-retroarch-classic-windows-i686:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-mxe-win32-cross:gcc10
   stage: build
   variables:
@@ -93,7 +93,7 @@ build-retroarch-windows-i686:
         --objdump i686-w64-mingw32.shared-objdump"
     - "rm -f ${MEDIA_PATH}/${CI_PROJECT_NAME}/redist/opengl32.dll"
 
-build-retroarch-windows-msvc10-x64:
+build-retroarch-classic-windows-msvc10-x64:
   tags:
     - msvc2010
   stage: build
@@ -142,7 +142,7 @@ build-retroarch-windows-msvc10-x64:
       if ($LastExitCode -ne 0){throw "Failed to copy RetroArch dependencies"}
       Remove-Item "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist/retroarch-classic.exe" -ErrorAction Ignore
 
-build-retroarch-windows-msvc10-i686:
+build-retroarch-classic-windows-msvc10-i686:
   tags:
     - msvc2010
   stage: build
@@ -191,7 +191,7 @@ build-retroarch-windows-msvc10-i686:
       if ($LastExitCode -ne 0){throw "Failed to copy RetroArch dependencies"}
       Remove-Item "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist/retroarch-classic.exe" -ErrorAction Ignore
 
-build-retroarch-windows-msvc05-i686:
+build-retroarch-classic-windows-msvc05-i686:
   tags:
     - win10
   stage: build
@@ -241,7 +241,7 @@ build-retroarch-windows-msvc05-i686:
       if ($LastExitCode -ne 0){throw "Failed to copy RetroArch dependencies"}
       Remove-Item "$Env:MEDIA_PATH/$Env:CI_PROJECT_NAME/redist/retroarch-classic.exe" -ErrorAction Ignore
 
-build-retroarch-linux-x64:
+build-retroarch-classic-linux-x64:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-amd64-ubuntu:xenial-gcc9
   stage: build
   variables:
@@ -285,7 +285,7 @@ build-retroarch-linux-x64:
     - "cp -f gfx/video_filters/*.so ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
 
-build-retroarch-linux-i686:
+build-retroarch-classic-linux-i686:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-i386-ubuntu:xenial-gcc9
   stage: build
   variables:
@@ -328,7 +328,7 @@ build-retroarch-linux-i686:
     - "cp -f gfx/video_filters/*.so ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
 
-.build-retroarch-macos-xcode:
+.build-retroarch-classic-macos-xcode:
   # Metal/Universal x86_64 arm64 is default
   tags:
     - mac-apple-silicon
@@ -353,11 +353,11 @@ build-retroarch-linux-i686:
     - "mv .retroarch-classic-repo/ retroarch-classic-repo/"
 
 # Mac OS Universal, Metal
-build-retroarch-osx-universal-metal:
-  extends: .build-retroarch-macos-xcode
+build-retroarch-classic-osx-universal-metal:
+  extends: .build-retroarch-classic-macos-xcode
 
-build-retroarch-osx-opengl-x64:
-  extends: .build-retroarch-macos-xcode
+build-retroarch-classic-osx-opengl-x64:
+  extends: .build-retroarch-classic-macos-xcode
   tags:
     - macosx-packaging
   variables:
@@ -365,7 +365,7 @@ build-retroarch-osx-opengl-x64:
     XCPROJECT_NAME: RetroArch
     XCCONFIG: OpenGL_GitLabCI.xcconfig
 
-#build-retroarch-osx-ppc:
+#build-retroarch-classic-osx-ppc:
 #  stage: build
 #  artifacts:
 #    paths:
@@ -388,8 +388,8 @@ build-retroarch-osx-opengl-x64:
 #    - "cp -r ./* .retroarch-repo"
 #    - "mv .retroarch-repo/ retroarch-repo/"
 
-build-retroarch-ios-arm64:
-  extends: .build-retroarch-macos-xcode
+build-retroarch-classic-ios-arm64:
+  extends: .build-retroarch-classic-macos-xcode
   variables:
     XCPROJECT_NAME: RetroArch_iOS13
     XCCONFIG: GitLabCI.xcconfig
@@ -406,8 +406,8 @@ build-retroarch-ios-arm64:
     - echo '#define GIT_VERSION ' $(git rev-parse --short HEAD) > .retroarch-classic-repo/.git_version.h
     - "mv .retroarch-classic-repo/ retroarch-classic-repo/"
 
-build-retroarch-ios9:
-  extends: .build-retroarch-macos-xcode
+build-retroarch-classic-ios9:
+  extends: .build-retroarch-classic-macos-xcode
   tags:
     - macosx-packaging
   variables:
@@ -425,13 +425,13 @@ build-retroarch-ios9:
     - echo '#define GIT_VERSION ' $(git rev-parse --short HEAD) > .retroarch-classic-repo/.git_version.h
     - "mv .retroarch-classic-repo/ retroarch-classic-repo/"
 
-build-retroarch-tvos-arm64:
-  extends: build-retroarch-ios-arm64
+build-retroarch-classic-tvos-arm64:
+  extends: build-retroarch-classic-ios-arm64
   variables:
     XCSCHEME: "RetroArch tvOS Release"
     XCDESTINATION: "generic/platform=tvOS"
 
-build-retroarch-dingux-mips32:
+build-retroarch-classic-dingux-mips32:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-dingux:latest
   stage: build
   variables:
@@ -453,7 +453,7 @@ build-retroarch-dingux-mips32:
     - "cp -f libretro-common/audio/dsp_filters/*.dsp ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/audio"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
 
-build-retroarch-dingux-odbeta-mips32:
+build-retroarch-classic-dingux-odbeta-mips32:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-dingux:odbeta
   stage: build
   variables:
@@ -475,7 +475,7 @@ build-retroarch-dingux-odbeta-mips32:
     - "cp -f libretro-common/audio/dsp_filters/*.dsp ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/audio"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
 
-build-retroarch-rs90-odbeta-mips32:
+build-retroarch-classic-rs90-odbeta-mips32:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-dingux:odbeta
   stage: build
   variables:
@@ -497,7 +497,7 @@ build-retroarch-rs90-odbeta-mips32:
     - "cp -f libretro-common/audio/dsp_filters/*.dsp ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/audio"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
 
-build-retroarch-retrofw-mips32:
+build-retroarch-classic-retrofw-mips32:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-dingux:odbeta
   stage: build
   variables:
@@ -519,7 +519,7 @@ build-retroarch-retrofw-mips32:
     - "cp -f libretro-common/audio/dsp_filters/*.dsp ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/audio"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
 
-build-retroarch-miyoo-arm32:
+build-retroarch-classic-miyoo-arm32:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-dingux:latest
   stage: build
   variables:
@@ -542,7 +542,7 @@ build-retroarch-miyoo-arm32:
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "cp -f pkg/miyoo/20a-retroarch ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
 
-build-retroarch-android-normal:
+build-retroarch-classic-android-normal:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
   stage: build
   artifacts:
@@ -560,7 +560,7 @@ build-retroarch-android-normal:
       cp -r ./* .retroarch-classic-precompiled/
       mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
-build-retroarch-android-aarch64:
+build-retroarch-classic-android-aarch64:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
   stage: build
   artifacts:
@@ -577,7 +577,7 @@ build-retroarch-android-aarch64:
       cp -r ./* .retroarch-classic-precompiled/
       mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
-build-retroarch-android-ra32:
+build-retroarch-classic-android-ra32:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
   stage: build
   artifacts:
@@ -594,7 +594,7 @@ build-retroarch-android-ra32:
       cp -r ./* .retroarch-classic-precompiled/
       mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
-build-retroarch-android-playstore-normal:
+build-retroarch-classic-android-playstore-normal:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
   stage: build
   artifacts:
@@ -611,7 +611,7 @@ build-retroarch-android-playstore-normal:
       cp -r ./* .retroarch-classic-precompiled/
       mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
-build-retroarch-android-playstore-plus:
+build-retroarch-classic-android-playstore-plus:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
   stage: build
   artifacts:
@@ -628,9 +628,9 @@ build-retroarch-android-playstore-plus:
       cp -r ./* .retroarch-classic-precompiled/
       mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
-build-static-retroarch-libnx-aarch64:
+build-static-retroarch-classic-libnx-aarch64:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-libnx-devkitpro:latest
-  stage: prepare-for-static-cores
+  stage: prepare-for-static-classic-cores
   before_script:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
@@ -640,7 +640,7 @@ build-static-retroarch-libnx-aarch64:
   dependencies: []
   needs:
     # Static dummy builds without a core so its a good check if it properly builds
-    - build-static-retroarch-dummy-libnx-aarch64
+    - build-static-retroarch-classic-dummy-libnx-aarch64
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.libnx -j$NUMPROC ||:"
@@ -648,7 +648,7 @@ build-static-retroarch-libnx-aarch64:
     - "cp -r ./* .retroarch-classic-precompiled/"
     - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
-build-static-retroarch-dummy-libnx-aarch64:
+build-static-retroarch-classic-dummy-libnx-aarch64:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-libnx-devkitpro:latest
   stage: build
   variables:
@@ -669,9 +669,9 @@ build-static-retroarch-dummy-libnx-aarch64:
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "cp -f pkg/libnx/retroarch-classic.jpg ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
 
-build-static-retroarch-psp:
+build-static-retroarch-classic-psp:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-psp:latest
-  stage: prepare-for-static-cores
+  stage: prepare-for-static-classic-cores
   before_script:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
@@ -681,7 +681,7 @@ build-static-retroarch-psp:
   dependencies: []
   needs:
     # Dummy build requires no core
-    - build-static-retroarch-dummy-psp
+    - build-static-retroarch-classic-dummy-psp
   script:
     # We need to boostrap before compile
     - "(cd bootstrap/psp1/kernel_functions_prx/ && make && cd -)"
@@ -691,7 +691,7 @@ build-static-retroarch-psp:
     - "cp -r ./* .retroarch-classic-precompiled/"
     - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
-build-static-retroarch-dummy-psp:
+build-static-retroarch-classic-dummy-psp:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-psp:latest
   stage: build
   variables:
@@ -713,9 +713,9 @@ build-static-retroarch-dummy-psp:
     - "cp -f pkg/psp1/ICON0.PNG ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
     - "cp -f pkg/psp1/PIC1.PNG ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
 
-build-static-retroarch-vita:
+build-static-retroarch-classic-vita:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-vita:latest
-  stage: prepare-for-static-cores
+  stage: prepare-for-static-classic-cores
   before_script:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
@@ -726,7 +726,7 @@ build-static-retroarch-vita:
   dependencies: []
   needs:
     # Dummy build requires no core
-    - build-static-retroarch-dummy-vita
+    - build-static-retroarch-classic-dummy-vita
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.vita -j$NUMPROC ||:"
@@ -739,7 +739,7 @@ build-static-retroarch-vita:
     - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
     - "mv .retroarch-classic-precompiled-gl/ retroarch-classic-precompiled-gl/"
 
-build-static-retroarch-dummy-vita:
+build-static-retroarch-classic-dummy-vita:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-vita:latest
   stage: build
   variables:
@@ -760,9 +760,9 @@ build-static-retroarch-dummy-vita:
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "cp -fr pkg/vita/* ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
 
-build-static-retroarch-ps2:
+build-static-retroarch-classic-ps2:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-ps2:latest
-  stage: prepare-for-static-cores
+  stage: prepare-for-static-classic-cores
   before_script:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
@@ -772,7 +772,7 @@ build-static-retroarch-ps2:
   dependencies: []
   needs:
     # Dummy build requires no core
-    - build-static-retroarch-dummy-ps2
+    - build-static-retroarch-classic-dummy-ps2
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.ps2 -j$NUMPROC ||:"
@@ -780,7 +780,7 @@ build-static-retroarch-ps2:
     - "cp -r ./* .retroarch-classic-precompiled/"
     - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
-build-static-retroarch-dummy-ps2:
+build-static-retroarch-classic-dummy-ps2:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-ps2:latest
   stage: build
   before_script:
@@ -793,9 +793,9 @@ build-static-retroarch-dummy-ps2:
   script:
     - "make -f Makefile.ps2.salamander -j$NUMPROC release"
 
-build-static-retroarch-psl1ght:
+build-static-retroarch-classic-psl1ght:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-psl1ght:latest
-  stage: prepare-for-static-cores
+  stage: prepare-for-static-classic-cores
   before_script:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
@@ -805,7 +805,7 @@ build-static-retroarch-psl1ght:
   dependencies: []
   needs:
     # Dummy build requires no core
-    - build-static-retroarch-dummy-psl1ght
+    - build-static-retroarch-classic-dummy-psl1ght
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.psl1ght -j$NUMPROC ||:"
@@ -813,7 +813,7 @@ build-static-retroarch-psl1ght:
     - "cp -r ./* .retroarch-classic-precompiled/"
     - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
-build-static-retroarch-dummy-psl1ght:
+build-static-retroarch-classic-dummy-psl1ght:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-psl1ght:latest
   stage: build
   before_script:
@@ -826,9 +826,9 @@ build-static-retroarch-dummy-psl1ght:
   script:
     - "make -f Makefile.psl1ght.salamander -j$NUMPROC create-salamander"
 
-build-static-retroarch-orbis:
+build-static-retroarch-classic-orbis:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-orbis:latest
-  stage: prepare-for-static-cores
+  stage: prepare-for-static-classic-cores
   before_script:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
@@ -838,7 +838,7 @@ build-static-retroarch-orbis:
   dependencies: []
   needs:
     # Dummy build requires no core
-    - build-static-retroarch-dummy-orbis
+    - build-static-retroarch-classic-dummy-orbis
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.orbis -j$NUMPROC ||:"
@@ -846,7 +846,7 @@ build-static-retroarch-orbis:
     - "cp -r ./* .retroarch-classic-precompiled/"
     - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
-build-static-retroarch-dummy-orbis:
+build-static-retroarch-classic-dummy-orbis:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-orbis:latest
   stage: build
   before_script:
@@ -859,9 +859,9 @@ build-static-retroarch-dummy-orbis:
   script:
     - "make -f Makefile.orbis -j$NUMPROC HAVE_STATIC_DUMMY=1"
 
-build-static-retroarch-djgpp:
+build-static-retroarch-classic-djgpp:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-djgpp-build-container:latest
-  stage: prepare-for-static-cores
+  stage: prepare-for-static-classic-cores
   before_script:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
@@ -877,9 +877,9 @@ build-static-retroarch-djgpp:
     - "cp -r ./* .retroarch-classic-precompiled/"
     - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
-build-static-retroarch-ctr:
+build-static-retroarch-classic-ctr:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-devkitpro:latest
-  stage: prepare-for-static-cores
+  stage: prepare-for-static-classic-cores
   before_script:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
@@ -889,7 +889,7 @@ build-static-retroarch-ctr:
   dependencies: []
   needs:
     # Dummy build requires no core
-    - build-static-retroarch-dummy-ctr
+    - build-static-retroarch-classic-dummy-ctr
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.ctr -j$NUMPROC USE_CTRULIB_2=1 ||:"
@@ -897,9 +897,9 @@ build-static-retroarch-ctr:
     - "cp -r ./* .retroarch-classic-precompiled/"
     - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
-build-static-retroarch-ctr-legacy:
+build-static-retroarch-classic-ctr-legacy:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-devkitpro:ctr-legacy
-  stage: prepare-for-static-cores
+  stage: prepare-for-static-classic-cores
   before_script:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
@@ -915,7 +915,7 @@ build-static-retroarch-ctr-legacy:
     - "cp -r ./* .retroarch-classic-precompiled/"
     - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
-build-static-retroarch-dummy-ctr:
+build-static-retroarch-classic-dummy-ctr:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-devkitpro:latest
   stage: build
   variables:
@@ -940,9 +940,9 @@ build-static-retroarch-dummy-ctr:
     - "cp -f libretro-common/audio/dsp_filters/*.dsp ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/audio"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
 
-build-static-retroarch-wiiu:
+build-static-retroarch-classic-wiiu:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-wiiu:latest
-  stage: prepare-for-static-cores
+  stage: prepare-for-static-classic-cores
   before_script:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
@@ -952,7 +952,7 @@ build-static-retroarch-wiiu:
   dependencies: []
   needs:
     # Dummy build requires no core
-    - build-static-retroarch-dummy-wiiu
+    - build-static-retroarch-classic-dummy-wiiu
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.wiiu -j$NUMPROC ||:"
@@ -960,7 +960,7 @@ build-static-retroarch-wiiu:
     - "cp -r ./* .retroarch-classic-precompiled/"
     - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
-build-static-retroarch-dummy-wiiu:
+build-static-retroarch-classic-dummy-wiiu:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-wiiu:latest
   stage: build
   variables:
@@ -982,9 +982,9 @@ build-static-retroarch-dummy-wiiu:
     - "cp -f pkg/wiiu/icon.png ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
     - "cp -f pkg/wiiu/meta.xml ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
 
-build-static-retroarch-wii:
+build-static-retroarch-classic-wii:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-devkitpro:latest
-  stage: prepare-for-static-cores
+  stage: prepare-for-static-classic-cores
   before_script:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
@@ -994,7 +994,7 @@ build-static-retroarch-wii:
   dependencies: []
   needs:
     # Dummy build requires no core
-    - build-static-retroarch-dummy-wii
+    - build-static-retroarch-classic-dummy-wii
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.wii -j$NUMPROC EXTERNAL_LIBOGC=1 GX_PTHREAD_LEGACY=0 ||:"
@@ -1002,7 +1002,7 @@ build-static-retroarch-wii:
     - "cp -r ./* .retroarch-classic-precompiled/"
     - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
-build-static-retroarch-dummy-wii:
+build-static-retroarch-classic-dummy-wii:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-devkitpro:latest
   stage: build
   variables:
@@ -1026,9 +1026,9 @@ build-static-retroarch-dummy-wii:
     - "cp -f pkg/wii/icon.png ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
     - "cp -f pkg/wii/meta.xml ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
 
-build-static-retroarch-ngc:
+build-static-retroarch-classic-ngc:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-devkitpro:latest
-  stage: prepare-for-static-cores
+  stage: prepare-for-static-classic-cores
   before_script:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
@@ -1038,7 +1038,7 @@ build-static-retroarch-ngc:
   dependencies: []
   needs:
     # Dummy build requires no core
-    - build-static-retroarch-dummy-ngc
+    - build-static-retroarch-classic-dummy-ngc
   script:
     # Allow failure since we don't have a core
     - "make -f Makefile.ngc -j$NUMPROC EXTERNAL_LIBOGC=1 GX_PTHREAD_LEGACY=0 ||:"
@@ -1046,7 +1046,7 @@ build-static-retroarch-ngc:
     - "cp -r ./* .retroarch-classic-precompiled/"
     - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
-build-static-retroarch-dummy-ngc:
+build-static-retroarch-classic-dummy-ngc:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-devkitpro:latest
   stage: build
   variables:
@@ -1064,9 +1064,9 @@ build-static-retroarch-dummy-ngc:
     - "cp -f libretro-common/audio/dsp_filters/*.dsp ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/audio"
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
 
-build-static-retroarch-emscripten:
+build-static-retroarch-classic-emscripten:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-emscripten:latest
-  stage: prepare-for-static-cores
+  stage: prepare-for-static-classic-cores
   before_script:
     - export NUMPROC=$(($(nproc)/3))
   artifacts:
@@ -1076,7 +1076,7 @@ build-static-retroarch-emscripten:
   dependencies: []
   needs:
     # Dummy build requires no core
-    - build-static-retroarch-dummy-emscripten
+    - build-static-retroarch-classic-dummy-emscripten
   script:
     # Allow failure since we don't have a core
     - "emmake make -f Makefile.emscripten -j$NUMPROC ||:"
@@ -1084,7 +1084,7 @@ build-static-retroarch-emscripten:
     - "cp -r ./* .retroarch-classic-precompiled/"
     - "mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/"
 
-build-static-retroarch-dummy-emscripten:
+build-static-retroarch-classic-dummy-emscripten:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-amd64-ubuntu:latest
   stage: build
   variables:
@@ -1114,21 +1114,21 @@ build-static-retroarch-dummy-emscripten:
     - "cp -f media/retroarch-classic-96x96.png ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/media"
     - "cp -f media/retroarch-classic.ico ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg/media"
 
-trigger_static-cores:
-  stage: trigger-static-cores
+trigger_static-classic-cores:
+  stage: trigger-static-classic-cores
   needs:
-  - build-static-retroarch-libnx-aarch64
-  - build-static-retroarch-psp
-  - build-static-retroarch-vita
-  - build-static-retroarch-ps2
-  - build-static-retroarch-psl1ght
-  - build-static-retroarch-orbis
-  - build-static-retroarch-ctr
-  - build-static-retroarch-ctr-legacy
-  - build-static-retroarch-wiiu
-  - build-static-retroarch-wii
-  - build-static-retroarch-ngc
-  - build-static-retroarch-emscripten
+  - build-static-retroarch-classic-libnx-aarch64
+  - build-static-retroarch-classic-psp
+  - build-static-retroarch-classic-vita
+  - build-static-retroarch-classic-ps2
+  - build-static-retroarch-classic-psl1ght
+  - build-static-retroarch-classic-orbis
+  - build-static-retroarch-classic-ctr
+  - build-static-retroarch-classic-ctr-legacy
+  - build-static-retroarch-classic-wiiu
+  - build-static-retroarch-classic-wii
+  - build-static-retroarch-classic-ngc
+  - build-static-retroarch-classic-emscripten
   dependencies: []
   script:
     # Dummy for now
