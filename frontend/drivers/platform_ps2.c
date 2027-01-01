@@ -152,7 +152,7 @@ static void init_drivers(bool extra_drivers)
 {
    init_fileXio_driver();
    init_memcard_driver(true);
-   init_usb_driver();
+   init_usb_driver(true);
    init_cdfs_driver();
    bool only_if_booted_from_hdd = true;
 #if defined(DEBUG) && !defined(BUILD_FOR_PCSX2)
@@ -239,7 +239,7 @@ static void deinit_drivers(bool deinit_filesystem, bool deinit_powerOff)
       umount_hdd_partition(mountString);
 
       deinit_hdd_driver(false);
-      deinit_usb_driver();
+      deinit_usb_driver(false);
       deinit_memcard_driver(true);
       deinit_fileXio_driver();
 
