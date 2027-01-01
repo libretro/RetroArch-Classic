@@ -388,48 +388,48 @@ build-retroarch-classic-osx-opengl-x64:
 #    - "cp -r ./* .retroarch-repo"
 #    - "mv .retroarch-repo/ retroarch-repo/"
 
-build-retroarch-classic-ios-arm64:
-  extends: .build-retroarch-classic-macos-xcode
-  variables:
-    XCPROJECT_NAME: RetroArch_iOS13
-    XCCONFIG: GitLabCI.xcconfig
-    XCSCHEME: "RetroArch iOS Release"
-    XCDESTINATION: "generic/platform=iOS"
-  artifacts:
-    paths:
-    - retroarch-classic-repo/
-    expire_in: 10 min
-  script:
-    - xcodebuild -project pkg/apple/${XCPROJECT_NAME}.xcodeproj -destination ${XCDESTINATION} -config Release -scheme "${XCSCHEME}" -xcconfig pkg/apple/iOS/${XCCONFIG} build
-    - mkdir .retroarch-classic-repo
-    - "cp -r ./* .retroarch-classic-repo"
-    - echo '#define GIT_VERSION ' $(git rev-parse --short HEAD) > .retroarch-classic-repo/.git_version.h
-    - "mv .retroarch-classic-repo/ retroarch-classic-repo/"
+#build-retroarch-classic-ios-arm64:
+#  extends: .build-retroarch-classic-macos-xcode
+#  variables:
+#    XCPROJECT_NAME: RetroArch_iOS13
+#    XCCONFIG: GitLabCI.xcconfig
+#    XCSCHEME: "RetroArch iOS Release"
+#    XCDESTINATION: "generic/platform=iOS"
+#  artifacts:
+#    paths:
+#    - retroarch-classic-repo/
+#    expire_in: 10 min
+#  script:
+#    - xcodebuild -project pkg/apple/${XCPROJECT_NAME}.xcodeproj -destination ${XCDESTINATION} -config Release -scheme "${XCSCHEME}" -xcconfig pkg/apple/iOS/${XCCONFIG} build
+#    - mkdir .retroarch-classic-repo
+#    - "cp -r ./* .retroarch-classic-repo"
+#    - echo '#define GIT_VERSION ' $(git rev-parse --short HEAD) > .retroarch-classic-repo/.git_version.h
+#    - "mv .retroarch-classic-repo/ retroarch-classic-repo/"
 
-build-retroarch-classic-ios9:
-  extends: .build-retroarch-classic-macos-xcode
-  tags:
-    - macosx-packaging
-  variables:
-    XCPROJECT_NAME: RetroArch_iOS9
-    XCCONFIG: GitLabCI.xcconfig
-    XCSCHEME: "RetroArchiOS9"
-  artifacts:
-    paths:
-    - retroarch-classic-repo/
-    expire_in: 10 min
-  script:
-    - xcodebuild -project pkg/apple/${XCPROJECT_NAME}.xcodeproj -config Release -scheme "${XCSCHEME}" -xcconfig pkg/apple/iOS/GitLabCI.xcconfig build
-    - mkdir .retroarch-classic-repo
-    - "cp -r ./* .retroarch-classic-repo"
-    - echo '#define GIT_VERSION ' $(git rev-parse --short HEAD) > .retroarch-classic-repo/.git_version.h
-    - "mv .retroarch-classic-repo/ retroarch-classic-repo/"
+#build-retroarch-classic-ios9:
+#  extends: .build-retroarch-classic-macos-xcode
+#  tags:
+#    - macosx-packaging
+#  variables:
+#    XCPROJECT_NAME: RetroArch_iOS9
+#    XCCONFIG: GitLabCI.xcconfig
+#    XCSCHEME: "RetroArchiOS9"
+#  artifacts:
+#    paths:
+#    - retroarch-classic-repo/
+#    expire_in: 10 min
+#  script:
+#    - xcodebuild -project pkg/apple/${XCPROJECT_NAME}.xcodeproj -config Release -scheme "${XCSCHEME}" -xcconfig pkg/apple/iOS/GitLabCI.xcconfig build
+#    - mkdir .retroarch-classic-repo
+#    - "cp -r ./* .retroarch-classic-repo"
+#    - echo '#define GIT_VERSION ' $(git rev-parse --short HEAD) > .retroarch-classic-repo/.git_version.h
+#    - "mv .retroarch-classic-repo/ retroarch-classic-repo/"
 
-build-retroarch-classic-tvos-arm64:
-  extends: build-retroarch-classic-ios-arm64
-  variables:
-    XCSCHEME: "RetroArch tvOS Release"
-    XCDESTINATION: "generic/platform=tvOS"
+#build-retroarch-classic-tvos-arm64:
+#  extends: build-retroarch-classic-ios-arm64
+#  variables:
+#    XCSCHEME: "RetroArch tvOS Release"
+#    XCDESTINATION: "generic/platform=tvOS"
 
 build-retroarch-classic-dingux-mips32:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-dingux:latest
@@ -542,91 +542,91 @@ build-retroarch-classic-miyoo-arm32:
     - "cp -f gfx/video_filters/*.filt ${MEDIA_PATH}/${CI_PROJECT_NAME}/filters/video"
     - "cp -f pkg/miyoo/20a-retroarch ${MEDIA_PATH}/${CI_PROJECT_NAME}/pkg"
 
-build-retroarch-classic-android-normal:
-  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
-  stage: build
-  artifacts:
-    paths:
-    - retroarch-classic-precompiled/
-    expire_in: 10 min
-  script:
-  script:
-    - |
-      set -e
-      cd pkg/android/phoenix
-      ./gradlew assembleNormalRelease
-      cd -
-      mkdir .retroarch-classic-precompiled
-      cp -r ./* .retroarch-classic-precompiled/
-      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
+#build-retroarch-classic-android-normal:
+#  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
+#  stage: build
+#  artifacts:
+#    paths:
+#    - retroarch-classic-precompiled/
+#    expire_in: 10 min
+#  script:
+#  script:
+#    - |
+#      set -e
+#      cd pkg/android/phoenix
+#      ./gradlew assembleNormalRelease
+#      cd -
+#      mkdir .retroarch-classic-precompiled
+#      cp -r ./* .retroarch-classic-precompiled/
+#      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
-build-retroarch-classic-android-aarch64:
-  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
-  stage: build
-  artifacts:
-    paths:
-    - retroarch-classic-precompiled/
-    expire_in: 10 min
-  script:
-    - |
-      set -e
-      cd pkg/android/phoenix
-      ./gradlew assembleAarch64Release
-      cd -
-      mkdir .retroarch-classic-precompiled
-      cp -r ./* .retroarch-classic-precompiled/
-      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
+#build-retroarch-classic-android-aarch64:
+#  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
+#  stage: build
+#  artifacts:
+#    paths:
+#    - retroarch-classic-precompiled/
+#    expire_in: 10 min
+#  script:
+#    - |
+#      set -e
+#      cd pkg/android/phoenix
+#      ./gradlew assembleAarch64Release
+#      cd -
+#      mkdir .retroarch-classic-precompiled
+#      cp -r ./* .retroarch-classic-precompiled/
+#      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
-build-retroarch-classic-android-ra32:
-  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
-  stage: build
-  artifacts:
-    paths:
-    - retroarch-classic-precompiled/
-    expire_in: 10 min
-  script:
-    - |
-      set -e
-      cd pkg/android/phoenix
-      ./gradlew assembleRa32Release
-      cd -
-      mkdir .retroarch-classic-precompiled
-      cp -r ./* .retroarch-classic-precompiled/
-      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
+#build-retroarch-classic-android-ra32:
+#  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
+#  stage: build
+#  artifacts:
+#    paths:
+#    - retroarch-classic-precompiled/
+#    expire_in: 10 min
+#  script:
+#    - |
+#      set -e
+#      cd pkg/android/phoenix
+#      ./gradlew assembleRa32Release
+#      cd -
+#      mkdir .retroarch-classic-precompiled
+#      cp -r ./* .retroarch-classic-precompiled/
+#      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
-build-retroarch-classic-android-playstore-normal:
-  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
-  stage: build
-  artifacts:
-    paths:
-    - retroarch-classic-precompiled/
-    expire_in: 10 min
-  script:
-    - |
-      set -e
-      cd pkg/android/phoenix
-      ./gradlew bundlePlayStoreNormalRelease
-      cd -
-      mkdir .retroarch-classic-precompiled
-      cp -r ./* .retroarch-classic-precompiled/
-      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
+#build-retroarch-classic-android-playstore-normal:
+#  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
+#  stage: build
+#  artifacts:
+#    paths:
+#    - retroarch-classic-precompiled/
+#    expire_in: 10 min
+#  script:
+#    - |
+#      set -e
+#      cd pkg/android/phoenix
+#      ./gradlew bundlePlayStoreNormalRelease
+#      cd -
+#      mkdir .retroarch-classic-precompiled
+#      cp -r ./* .retroarch-classic-precompiled/
+#      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
-build-retroarch-classic-android-playstore-plus:
-  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
-  stage: build
-  artifacts:
-    paths:
-    - retroarch-classic-precompiled/
-    expire_in: 10 min
-  script:
-    - |
-      set -e
-      cd pkg/android/phoenix
-      ./gradlew bundlePlayStorePlusRelease
-      cd -
-      mkdir .retroarch-classic-precompiled
-      cp -r ./* .retroarch-classic-precompiled/
-      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
+#build-retroarch-classic-android-playstore-plus:
+#  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-android:latest
+#  stage: build
+#  artifacts:
+#    paths:
+#    - retroarch-classic-precompiled/
+#    expire_in: 10 min
+#  script:
+#    - |
+#      set -e
+#      cd pkg/android/phoenix
+#      ./gradlew bundlePlayStorePlusRelease
+#      cd -
+#      mkdir .retroarch-classic-precompiled
+#      cp -r ./* .retroarch-classic-precompiled/
+#      mv .retroarch-classic-precompiled/ retroarch-classic-precompiled/
 
 build-static-retroarch-classic-libnx-aarch64:
   image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-libnx-devkitpro:latest
